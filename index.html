@@ -232,13 +232,16 @@
       </div>
 
       <!-- Category Chips -->
-      <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
+      <div id="categoryTabs" class="flex md:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
 
       <!-- Empty state -->
       <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
         <p class="text-3xl mb-2">🔍</p>
         <p class="font-semibold text-slate-700">Hech qanday ibora topilmadi</p>
         <p class="text-sm text-slate-500 mt-1">Boshqa to'plam yoki qidiruv so'zini sinab ko'r.</p>
+        <button type="button" id="clearFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+          Barcha so'zlarni ko'rsatish
+        </button>
       </div>
 
       <!-- Cards Grid -->
@@ -264,7 +267,7 @@
       <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900">
-            🧮 Tezkor son aytuvchi (1–99)
+            🧮 Tezkor son aytuvchi (1 – 1 000 000+)
           </h3>
           <span class="text-[11px] font-semibold text-slate-500">Son yoz yoki tanla</span>
         </div>
@@ -274,10 +277,10 @@
             id="numInput"
             type="number"
             min="1"
-            max="99"
-            value="5"
+            max="9999999"
+            value="10000"
             inputmode="numeric"
-            class="w-full sm:w-32 px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="w-full sm:w-36 px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
           <div class="flex flex-wrap gap-1.5 items-center">
             <button type="button" data-quick-num="1" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-indigo-100 text-xs font-bold text-slate-700">1</button>
@@ -287,6 +290,11 @@
             <button type="button" data-quick-num="15" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-indigo-100 text-xs font-bold text-slate-700">15</button>
             <button type="button" data-quick-num="25" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-indigo-100 text-xs font-bold text-slate-700">25</button>
             <button type="button" data-quick-num="50" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-indigo-100 text-xs font-bold text-slate-700">50</button>
+            <button type="button" data-quick-num="100" class="px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-700">100</button>
+            <button type="button" data-quick-num="1000" class="px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-700">1 000</button>
+            <button type="button" data-quick-num="10000" class="px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-indigo-700">10 000</button>
+            <button type="button" data-quick-num="100000" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700">100 000</button>
+            <button type="button" data-quick-num="1000000" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700">1 000 000</button>
           </div>
         </div>
 
@@ -308,6 +316,17 @@
             <button type="button" id="numNativeListen" class="min-w-[44px] min-h-[44px] rounded-xl bg-emerald-600 text-white text-base shrink-0">🔊</button>
           </div>
         </div>
+      </div>
+
+      <!-- Big Numbers (100 - 1,000,000+) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1">
+          💰 Katta sonlar (100 • 1 000 • 10 000 • 100 000 • 1 000 000)
+        </h3>
+        <p class="text-xs text-slate-500 mb-3">
+          Koreyslar katta sonlarni <strong>10 000 (만 / man)</strong> bo'yicha sanaydi! Har bir qator ustiga bosib ovozini eshit:
+        </p>
+        <div id="bigNumbersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </div>
 
       <!-- 1-10 Grid Switcher -->
@@ -1074,15 +1093,42 @@
       '시간이에요': { pron: 'Shiganiyeyo', meaning: '... vaqti bo‘ldi', note: "O'zak: 시간 (vaqt).", grammar: { breakdown: '시간 + -이에요', rule: '«bu ...» (hurmatli -이에요/예요)' } },
       '먹자': { pron: 'Mokja', meaning: 'Yeymiz! / Yeylik!', note: "Do'stlarga taklif.", grammar: { breakdown: '먹다 (yemoq) + -자', rule: 'Taklif (-자 = ...aylik)' } },
       '내일': { pron: 'Neil', meaning: 'Ertaga', note: "Vaqt bildiruvchi so'z." },
-      '봐요': { pron: 'Bvayo', meaning: 'Ko‘rishamiz', note: "«내일 봐요» — ertaga ko'rishamiz.", grammar: { breakdown: '보다 (ko‘rmoq) + -아요', rule: 'Hurmatli so‘zlashuv (-아요/어요)' } }
+      '봐요': { pron: 'Bvayo', meaning: 'Ko‘rishamiz', note: "«내일 봐요» — ertaga ko'rishamiz.", grammar: { breakdown: '보다 (ko‘rmoq) + -아요', rule: 'Hurmatli so‘zlashuv (-아요/어요)' } },
+      '몰라': { pron: 'Molla', meaning: 'Bilmayman', note: "O'zak: 모르다 (bilmaslik).", grammar: { breakdown: '모르다 + -아 (ko‘cha)', rule: 'ㄹㄹ o‘zgarishi (모르 → 몰라)' } },
+      '어디야': { pron: 'Odiya', meaning: 'Qayerdasan?', note: "어디 (qayer) + -야.", grammar: { breakdown: '어디 + -야', rule: 'Savol/tasdiq (ko‘cha tili)' } },
+      '여기': { pron: 'Yogi', meaning: 'Bu yer', note: "Joy ko'rsatish so'zi." },
+      '거기': { pron: 'Kogi', meaning: 'U yer / O‘sha yer', note: "Tinglovchiga yaqin joy." },
+      '좋아': { pron: 'Choa', meaning: 'Yaxshi / Yoqadi', note: "O'zak: 좋다 (yaxshi bo'lmoq)." },
+      '너무': { pron: 'Nomu', meaning: 'Juda', note: "Ko'pincha urg'u berish uchun ishlatiladi." },
+      '피곤해': { pron: 'Pigonhe', meaning: 'Charchadim', note: "O'zak: 피곤하다 (charchamoq).", grammar: { breakdown: '피곤하다 + -해', rule: 'Hozirgi zamon (ko‘cha tili)' } },
+      '영화': { pron: 'Yonghva', meaning: 'Kino / Film', note: "«영화 보러 가자» — kinoga boraylik." },
+      '난': { pron: 'Nan', meaning: 'Men (qisqa)', note: "«나는» ning ko'cha tilidagi qisqasi." },
+      '매운': { pron: 'Meun', meaning: 'Achchiq', note: "O'zak: 맵다 (achchiq).", grammar: { breakdown: '맵다 + -ㄴ/은', rule: 'Sifat yasovchi qo‘shimcha' } },
+      '거': { pron: 'Ko', meaning: 'Narsa', note: "«것» (narsa) ning qisqa shakli." },
+      '싫어': { pron: 'Shiro', meaning: 'Yoqmaydi / Xohlamayman', note: "O'zak: 싫다." },
+      '나가기': { pron: 'Nagagi', meaning: 'Chiqish (tashqariga)', note: "O'zak: 나가다 (chiqmoq) + -기.", grammar: { breakdown: '나가다 + -기', rule: 'Fe’ldan ot yasash (-기)' } },
+      '귀찮아': { pron: 'Kvichana', meaning: 'Erinyapman', note: "O'zak: 귀찮다 (erinchoqlik/bezorlik)." },
+      '배불러': { pron: 'Pebullo', meaning: 'Qornim to‘ydi', note: "배 (qorin) + 부르다 (to'ymoq).", grammar: { breakdown: '배 + 부르다 + -어', rule: 'ㄹㄹ o‘zgarishi (부르 → 불러)' } },
+      '금요일이야': { pron: 'Kimyoiriya', meaning: 'Juma-ku / Juma', note: "금요일 + -이야.", grammar: { breakdown: '금요일 + -이야', rule: 'Ko‘cha tili bog‘lovchisi' } },
+      '어제': { pron: 'Oje', meaning: 'Kecha', note: "O'tgan kun." },
+      '많이': { pron: 'Mani', meaning: 'Ko‘p', note: "«많이 먹어» — ko'p ye / osh bo'lsin." },
+      '이번': { pron: 'Ibon', meaning: 'Shu / Bu safargi', note: "«이번 주» — shu hafta." },
+      '주': { pron: 'Chu', meaning: 'Hafta', note: "Vaqt birligi." },
+      '주말에': { pron: 'Chumare', meaning: 'Dam olish kunlarida', note: "주말 (hafta oxiri) + -에.", grammar: { breakdown: '주말 + -에', rule: 'Vaqt kelishigi (-에)' } },
+      '야근': { pron: 'Yagin', meaning: 'Qo‘shimcha/tungi ish', note: "Asosiy smenadan keyingi ish." },
+      '휴게실에': { pron: 'Hyugeshire', meaning: 'Dam olish xonasida', note: "휴게실 + -에.", grammar: { breakdown: '휴게실 + -에', rule: 'O‘rin kelishigi (-에 = -da)' } },
+      '기계': { pron: 'Kigye', meaning: 'Stanok / Mashina', note: "Zavod texnikasi." },
+      '멈췄어요': { pron: 'Momchvossoyo', meaning: 'To‘xtab qoldi', note: "O'zak: 멈추다 (to'xtamoq).", grammar: { breakdown: '멈추다 + -었어 + -요', rule: 'O‘tgan zamon + hurmat (-요)' } },
+      '위험해요': { pron: 'Vihomheyo', meaning: 'Xavfli', note: "O'zak: 위험하다 (xavfli bo'lmoq)." },
+      '문제': { pron: 'Munje', meaning: 'Muammo', note: "«문제 있어요» — muammo bor." }
     };
 
     // Built-in packs: Pack 1 has 10 phrases, Pack 2 has 15 phrases (total 25)
     const DEFAULT_PACKS = [
-      { id: 1, title: "1. Asosiy 10 ta so'z" },
-      { id: 2, title: "2. Kundalik 15 ta so'z" },
-      { id: 3, title: "3. Hafta kunlari (7 ta)" },
-      { id: 4, title: "4. Ishdagi eski so'zlar (22 ta)" }
+      { id: 1, title: "1. Asosiy so'zlar" },
+      { id: 2, title: "2. Kundalik va ko'cha" },
+      { id: 3, title: "3. Hafta kunlari va vaqt" },
+      { id: 4, title: "4. Ishda eng kerakli" }
     ];
 
     const DEFAULT_PHRASES = [
@@ -1686,6 +1732,234 @@
         context: "Dam olish va ovqatlanish soatlarini so'rashda.",
         polite: '몇 시에 쉬는 시간이에요?',
         example: '점심 시간이에요, 밥 먹자! — Tushlik vaqti bo‘ldi, ovqat yeymiz!'
+      },
+
+      // +5 Pack 1 (Asosiy)
+      {
+        id: 'p1-new-1',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '응 / 어',
+        pron: 'Ing / O',
+        meaning: 'Ha (do‘stlar bilan)',
+        context: "Ko'cha tilida «네» (ne) o'rniga qisqa qilib «응» yoki «어» deyiladi.",
+        polite: '네 / 예 (Ne / Ye)',
+        example: '응, 알았어! — Ha, tushundim!'
+      },
+      {
+        id: 'p1-new-2',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '아니 / 아니야',
+        pron: 'Ani / Aniya',
+        meaning: 'Yo‘q / Unday emas',
+        context: "Tengdoshlar bilan oddiy inkor javobi.",
+        polite: '아니요 / 아니에요 (Aniyo / Aniyeyo)',
+        example: '아니, 괜찮아! — Yo‘q, hammasi joyida!'
+      },
+      {
+        id: 'p1-new-3',
+        packId: 1,
+        category: "Do'stlar bilan",
+        korean: '몰라',
+        pron: 'Molla',
+        meaning: 'Bilmayman',
+        context: "Tez va tabiiy javob. Kattalarga «몰라요» (mollayo) de.",
+        polite: '잘 모르겠습니다 (Chal morigessumnida)',
+        example: '나도 몰라! — Men ham bilmayman!'
+      },
+      {
+        id: 'p1-new-4',
+        packId: 1,
+        category: "Do'stlar bilan",
+        korean: '어디야?',
+        pron: 'Odiya?',
+        meaning: 'Qayerdasan?',
+        context: "Telefonda yoki uchrashishdan oldin eng ko'p so'raladigan savol.",
+        polite: '어디세요? / 어디 계세요?',
+        example: '야, 지금 어디야? — Hoy, hozir qayerdasan?'
+      },
+      {
+        id: 'p1-new-5',
+        packId: 1,
+        category: "Do'stlar bilan",
+        korean: '좋아!',
+        pron: 'Choa!',
+        meaning: 'Yaxshi! / Yoqadi! / Roziman!',
+        context: "Biror taklif yoki narsa yoqqanda aytiladi.",
+        polite: '좋아요 (Choayo)',
+        example: '여기 진짜 좋아! — Bu yer rostan zo‘r ekan!'
+      },
+
+      // +5 Pack 2 (Kundalik va ko'cha)
+      {
+        id: 'p2-new-1',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '피곤해',
+        pron: 'Pigonhe',
+        meaning: 'Charchadim',
+        context: "Og'ir ish kunidan keyin eng ko'p aytiladigan gap.",
+        polite: '피곤해요 (Pigonheyo)',
+        example: '오늘 너무 피곤해. — Bugun juda charchadim.'
+      },
+      {
+        id: 'p2-new-2',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '재밌어!',
+        pron: 'Chemisso!',
+        meaning: 'Qiziq ekan! / Zo‘r ekan!',
+        context: "Kino, o'yin yoki suhbat yoqqanda ishlatiladi.",
+        polite: '재미있어요 (Chemiissoyo)',
+        example: '이 영화 진짜 재밌어! — Bu kino rostan qiziq ekan!'
+      },
+      {
+        id: 'p2-new-3',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '싫어!',
+        pron: 'Shiro!',
+        meaning: 'Xohlamayman / Yoqmaydi',
+        context: "Yoqmagan narsani rad etganda qisqa javob.",
+        polite: '싫어요 (Shiroyo)',
+        example: '난 매운 거 싫어. — Menga achchiq narsa yoqmaydi.'
+      },
+      {
+        id: 'p2-new-4',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '귀찮아',
+        pron: 'Kvichana',
+        meaning: 'Erinyapman / Xohlash yo‘q',
+        context: "Biror ishni qilishga erinayotganingda juda tabiiy ko'cha so'zi.",
+        polite: '귀찮아요 (Kvichanayo)',
+        example: '아, 나가기 귀찮아. — Eh, tashqariga chiqishga erinyapman.'
+      },
+      {
+        id: 'p2-new-5',
+        packId: 2,
+        category: "Do'stlar bilan",
+        korean: '배불러!',
+        pron: 'Pebullo!',
+        meaning: 'Qornim to‘ydi!',
+        context: "Ovqatlanib bo'lgach mazza qilib aytiladi.",
+        polite: '배불러요 (Pebulloyo)',
+        example: '아, 배불러! 잘 먹었어. — Eh, qornim to‘ydi! Zo‘r ovqatlandik.'
+      },
+
+      // +5 Pack 3 (Hafta kunlari va vaqt)
+      {
+        id: 'p3-new-1',
+        packId: 3,
+        category: 'Hafta kunlari',
+        korean: '오늘',
+        pron: 'Onil',
+        meaning: 'Bugun',
+        context: "Hafta kunlari bilan birga eng ko'p ishlatiladi.",
+        polite: '오늘입니다 (Onirimnida)',
+        example: '오늘 금요일이야! — Bugun juma-ku!'
+      },
+      {
+        id: 'p3-new-2',
+        packId: 3,
+        category: 'Hafta kunlari',
+        korean: '어제',
+        pron: 'Oje',
+        meaning: 'Kecha',
+        context: "O'tgan zamon fe'llari (-았어/었어) bilan ishlatiladi.",
+        polite: '어제였어요 (Ojeyossoyo)',
+        example: '어제 많이 일했어. — Kecha ko‘p ishladim.'
+      },
+      {
+        id: 'p3-new-3',
+        packId: 3,
+        category: 'Hafta kunlari',
+        korean: '내일',
+        pron: 'Neil',
+        meaning: 'Ertaga',
+        context: "Kelajak rejalari uchun eng asosiy so'z.",
+        polite: '내일 뵙겠습니다 (Neil pvepgessumnida)',
+        example: '내일 봐! — Ertaga ko‘rishamiz!'
+      },
+      {
+        id: 'p3-new-4',
+        packId: 3,
+        category: 'Hafta kunlari',
+        korean: '이번 주',
+        pron: 'Ibon chu',
+        meaning: 'Shu hafta',
+        context: "다음 주 (taim chu) — kelasi hafta, 지난 주 (chinan chu) — o'tgan hafta.",
+        polite: '이번 주입니다 (Ibon chuimnida)',
+        example: '이번 주 토요일에 쉬어. — Shu hafta shanba kuni dam olaman.'
+      },
+      {
+        id: 'p3-new-5',
+        packId: 3,
+        category: 'Hafta kunlari',
+        korean: '주말',
+        pron: 'Chumal',
+        meaning: 'Hafta oxiri (dam olish kunlari)',
+        context: "Shanba va yakshanbani birga «주말» deyishadi.",
+        polite: '주말 잘 보내세요 (Chumal chal poneseyo)',
+        example: '주말에 뭐 해? — Dam olish kunlari nima qilasan?'
+      },
+
+      // +5 Pack 4 (Ishda eng kerakli)
+      {
+        id: 'p4-new-1',
+        packId: 4,
+        category: 'Ishda (oldingi)',
+        korean: '야근 / 잔업',
+        pron: 'Yagin / Chanob',
+        meaning: 'Qo‘shimcha ish (overtime)',
+        context: "Asosiy ish vaqtidan keyin qolib ishlash (tungi/kechki).",
+        polite: '오늘 야근 있어요?',
+        example: '오늘 야근 있어. — Bugun qo‘shimcha ish bor.'
+      },
+      {
+        id: 'p4-new-2',
+        packId: 4,
+        category: 'Ishda (oldingi)',
+        korean: '휴게실',
+        pron: 'Hyugeshil',
+        meaning: 'Dam olish xonasi',
+        context: "Tanaffus paytida o'tirib choy/kofe ichadigan joy.",
+        polite: '휴게실 어디예요? (Hyugeshil odiyeyo?)',
+        example: '휴게실에 있어. — Dam olish xonasidaman.'
+      },
+      {
+        id: 'p4-new-3',
+        packId: 4,
+        category: 'Ishda (oldingi)',
+        korean: '기계',
+        pron: 'Kigye',
+        meaning: 'Stanok / Apparat / Mashina',
+        context: "Zavod va ishxonalarda eng ko'p ishlatiladigan texnika so'zi.",
+        polite: '기계 확인해 주세요',
+        example: '기계 멈췄어요! — Stanok to‘xtab qoldi!'
+      },
+      {
+        id: 'p4-new-4',
+        packId: 4,
+        category: 'Ishda (oldingi)',
+        korean: '위험해요!',
+        pron: 'Vihomheyo!',
+        meaning: 'Xavfli!',
+        context: "Xavfsizlik bo'yicha darhol ogohlantirish uchun.",
+        polite: '조심하세요, 위험합니다!',
+        example: '거기 위험해요, 조심하세요! — U yer xavfli, ehtiyot bo‘ling!'
+      },
+      {
+        id: 'p4-new-5',
+        packId: 4,
+        category: 'Ishda (oldingi)',
+        korean: '문제 있어요',
+        pron: 'Munje issoyo',
+        meaning: 'Muammo bor',
+        context: "Biror nosozlik yoki xato chiqqanda boshliqqa xabar berish.",
+        polite: '문제가 생겼습니다 (Munjega senggyossumnida)',
+        example: '반장님, 여기 문제 있어요! — Brigadir aka, bu yerda muammo bor!'
       }
     ];
 
@@ -1888,7 +2162,9 @@
       allBtn.textContent = `Hammasi (${allPhrases.length} ta)`;
       allBtn.addEventListener('click', () => {
         activePack = 'all';
+        activeCategory = 'Hammasi';
         renderPackTabs();
+        renderCategoryTabs();
         renderPhrases();
       });
       container.appendChild(allBtn);
@@ -1905,7 +2181,9 @@
         btn.textContent = `${pack.title} (${count})`;
         btn.addEventListener('click', () => {
           activePack = pack.id;
+          activeCategory = 'Hammasi';
           renderPackTabs();
+          renderCategoryTabs();
           renderPhrases();
         });
         container.appendChild(btn);
@@ -1913,16 +2191,17 @@
     }
 
     function getCategories() {
-      const set = new Set(getAllPhrases().map(p => p.category));
+      const base = activePack === 'all' ? getAllPhrases() : getAllPhrases().filter(p => p.packId === activePack);
+      const set = new Set(base.map(p => p.category));
       return ['Hammasi', ...Array.from(set)];
     }
 
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabs');
       container.innerHTML = '';
-      const allPhrases = getAllPhrases();
+      const basePhrases = activePack === 'all' ? getAllPhrases() : getAllPhrases().filter(p => p.packId === activePack);
       getCategories().forEach(cat => {
-        const count = cat === 'Hammasi' ? allPhrases.length : allPhrases.filter(p => p.category === cat).length;
+        const count = cat === 'Hammasi' ? basePhrases.length : basePhrases.filter(p => p.category === cat).length;
         const active = cat === activeCategory;
         const btn = document.createElement('button');
         btn.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${
@@ -2267,6 +2546,16 @@
       renderPhrases();
     });
 
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      activePack = 'all';
+      activeCategory = 'Hammasi';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderPackTabs();
+      renderCategoryTabs();
+      renderPhrases();
+    });
+
     document.getElementById('resetProgressBtn').addEventListener('click', () => {
       learnedSet.clear();
       saveProgress();
@@ -2604,7 +2893,19 @@
       { num: '100', ko: '백', pron: 'Pek' },
       { num: '1 000', ko: '천', pron: 'Chon' },
       { num: '10 000', ko: '만', pron: 'Man' },
+      { num: '100 000', ko: '십만', pron: 'Shimman' },
+      { num: '1 000 000', ko: '백만', pron: 'Pengman' },
       { num: '0', ko: '영 / 공', pron: 'Yong / Kong' }
+    ];
+
+    const BIG_NUMBERS = [
+      { num: '100', ko: '백', pron: 'Pek', note: 'Yuz (100 von = 백 원)' },
+      { num: '1 000', ko: '천', pron: 'Chon', note: 'Ming (1 000 von = 천 원)' },
+      { num: '10 000', ko: '만', pron: 'Man', note: 'O‘n ming — eng muhim asosiy birlik!' },
+      { num: '100 000', ko: '십만', pron: 'Shimman (Ship + man)', note: '10 ta 만 (10 × 10 000 = 100 000)' },
+      { num: '1 000 000', ko: '백만', pron: 'Pengman (Pek + man)', note: '100 ta 만 (100 × 10 000 = 1 mln)' },
+      { num: '10 000 000', ko: '천만', pron: 'Chonman (Chon + man)', note: '1 000 ta 만 (10 mln)' },
+      { num: '100 000 000', ko: '억', pron: 'Ok', note: 'Yuz million (100 mln)' }
     ];
 
     const NATIVE_LIST = [
@@ -2635,16 +2936,52 @@
 
     let activeNumSystem = 'sino';
 
+    function chunkUnder10000(num) {
+      const units = ['', '십', '백', '천'];
+      const unitsPr = ['', 'ship', 'pek', 'chon'];
+      let ko = '';
+      let prParts = [];
+      let rem = num;
+      const digits = [Math.floor(rem / 1000), Math.floor((rem % 1000) / 100), Math.floor((rem % 100) / 10), rem % 10];
+      for (let i = 0; i < 4; i++) {
+        const d = digits[i];
+        const pos = 3 - i;
+        if (d === 0) continue;
+        if (pos === 0) {
+          ko += SINO_ONES[d];
+          prParts.push(SINO_ONES_PRON[d]);
+        } else {
+          ko += (d === 1 ? '' : SINO_ONES[d]) + units[pos];
+          prParts.push((d === 1 ? '' : SINO_ONES_PRON[d]) + unitsPr[pos]);
+        }
+      }
+      return { ko, pr: prParts.join(' ') };
+    }
+
     function toSino(n) {
-      if (n < 1 || n > 99) return { ko: '—', pron: '—' };
-      const t = Math.floor(n / 10);
-      const o = n % 10;
-      const tKo = t === 0 ? '' : (t === 1 ? '십' : SINO_ONES[t] + '십');
-      const tPr = t === 0 ? '' : (t === 1 ? 'ship' : SINO_ONES_PRON[t] + 'ship');
-      const oKo = SINO_ONES[o];
-      const oPr = SINO_ONES_PRON[o];
-      const pr = [tPr, oPr].filter(Boolean).join(' ');
-      return { ko: tKo + oKo, pron: pr.charAt(0).toUpperCase() + pr.slice(1) };
+      if (n === 0) return { ko: '영', pron: 'Yong' };
+      if (n < 0 || n > 99999999) return { ko: '—', pron: '—' };
+      const manPart = Math.floor(n / 10000);
+      const restPart = n % 10000;
+      let ko = '';
+      let prParts = [];
+      if (manPart > 0) {
+        if (manPart === 1) {
+          ko += '만';
+          prParts.push('man');
+        } else {
+          const mc = chunkUnder10000(manPart);
+          ko += mc.ko + '만';
+          prParts.push(mc.pr + ' man');
+        }
+      }
+      if (restPart > 0) {
+        const rc = chunkUnder10000(restPart);
+        ko += rc.ko;
+        prParts.push(rc.pr);
+      }
+      const pr = prParts.join(' ').trim();
+      return { ko, pron: pr.charAt(0).toUpperCase() + pr.slice(1) };
     }
 
     function toNative(n) {
@@ -2661,13 +2998,18 @@
       if (!inp) return;
       let val = parseInt(inp.value, 10);
       if (isNaN(val) || val < 1) val = 1;
-      if (val > 99) val = 99;
+      if (val > 9999999) val = 9999999;
       const sino = toSino(val);
-      const nat = toNative(val);
       document.getElementById('numSinoKo').textContent = sino.ko;
       document.getElementById('numSinoPron').textContent = sino.pron;
-      document.getElementById('numNativeKo').textContent = nat.ko;
-      document.getElementById('numNativePron').textContent = nat.pron;
+      if (val <= 99) {
+        const nat = toNative(val);
+        document.getElementById('numNativeKo').textContent = nat.ko;
+        document.getElementById('numNativePron').textContent = nat.pron;
+      } else {
+        document.getElementById('numNativeKo').textContent = '100+ (Xitoycha)';
+        document.getElementById('numNativePron').textContent = '100 dan yuqorisi doim Xitoycha son bilan aytiladi';
+      }
     }
 
     function renderNumbersGrid() {
@@ -2730,8 +3072,35 @@
       speakKorean(document.getElementById('numSinoKo').textContent, 0.9, e.currentTarget);
     });
     document.getElementById('numNativeListen').addEventListener('click', (e) => {
-      speakKorean(document.getElementById('numNativeKo').textContent, 0.9, e.currentTarget);
+      const txt = document.getElementById('numNativeKo').textContent;
+      if (txt.includes('100+')) {
+        showToast("100 dan yuqori sonlar Xitoycha (chapdagi) ovoz bilan aytiladi!");
+        return;
+      }
+      speakKorean(txt, 0.9, e.currentTarget);
     });
+
+    function renderBigNumbers() {
+      const grid = document.getElementById('bigNumbersGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      BIG_NUMBERS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 p-3.5 text-left flex items-center justify-between gap-2 transition';
+        btn.innerHTML = `
+          <div>
+            <div class="text-xs font-extrabold text-indigo-700">${escapeHtml(item.num)}</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(item.ko)}</div>
+            <div class="text-xs font-semibold text-rose-600">${escapeHtml(item.pron)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.note)}</div>
+          </div>
+          <span class="min-w-[40px] min-h-[40px] rounded-xl bg-white border border-slate-200 flex items-center justify-center text-base shrink-0">🔊</span>
+        `;
+        btn.addEventListener('click', () => speakKorean(item.ko, 0.9, btn));
+        grid.appendChild(btn);
+      });
+    }
     document.getElementById('numSystemSinoBtn').addEventListener('click', () => {
       activeNumSystem = 'sino';
       renderNumbersGrid();
@@ -2744,6 +3113,7 @@
     // Init
     updateProgressUI();
     updateNumberConverter();
+    renderBigNumbers();
     renderNumbersGrid();
     renderCounters();
     renderPackTabs();

@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Koreyscha Ko'cha Tili — Talaffuz, Tarjima va To'plamlar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      touch-action: manipulation;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .phrase-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .phrase-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .word-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      margin: 3px 4px 3px 0;
+      border-radius: 9px;
+      background-color: #eef2ff;
+      color: #3730a3;
+      border: 1px dashed #818cf8;
+      font-weight: 700;
+      font-size: 13.5px;
+      min-height: 34px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.14s ease, transform 0.12s ease;
+    }
+    @media (min-width: 640px) {
+      .word-chip {
+        padding: 3px 8px;
+        margin: 2px 3px 2px 0;
+        font-size: 12.5px;
+        min-height: auto;
+      }
+    }
+    .word-chip:hover {
+      background-color: #e0e7ff;
+      transform: translateY(-1px);
+    }
+    .word-chip.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-style: solid;
+      border-color: #4f46e5;
+    }
+    .tab-pill {
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bottom-nav-btn {
+      min-height: 52px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .timeline-line {
+      height: 3px;
+      background: linear-gradient(90deg, #cbd5e1 0%, #4f46e5 48%, #e11d48 52%, #cbd5e1 100%);
+    }
+    .builder-chip.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.5);
+    }
+    .g-word {
+      display: inline;
+      border-bottom: 2px dotted #818cf8;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .g-word:hover, .g-word:active {
+      background-color: #e0e7ff;
+      color: #312e81;
+    }
+    .bg-slate-900 .g-word,
+    .bg-indigo-700 .g-word,
+    .bg-rose-600 .g-word {
+      border-bottom-color: rgba(255, 255, 255, 0.55);
+    }
+    .bg-slate-900 .g-word:hover,
+    .bg-indigo-700 .g-word:hover,
+    .bg-rose-600 .g-word:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-16">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shrink-0">
+          한
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate leading-tight">
+            Koreyscha Ko'cha Tili
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+            So'zni bosib tarjima ko'r • 1, 2, 3... to'plamlar • Ovozli tinglash
+          </p>
+        </div>
+      </div>
+
+      <!-- View switcher + Add button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openAddModalBtn" class="min-h-[40px] min-w-[40px] justify-center px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1 shadow-sm">
+          <span>+</span>
+          <span class="hidden sm:inline">So'z qo'shish</span>
+        </button>
+
+        <div class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-0.5">
+          <button id="navLearnBtn" class="tab-pill px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm">
+            So'zlar
+          </button>
+          <button id="navGrammarBtn" class="tab-pill px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">
+            Grammatika
+          </button>
+          <button id="navPronounsBtn" class="tab-pill px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">
+            Olmoshlar
+          </button>
+          <button id="navQuizBtn" class="tab-pill px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900">
+            Sinov (Quiz)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 max-w-[92vw] text-center"></div>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5">
+
+    <!-- Progress Banner -->
+    <section class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-rose-500 rounded-2xl p-4 sm:p-5 text-white shadow-sm mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-100 mb-1">
+            O'rganish jarayoni
+          </p>
+          <h2 class="text-lg sm:text-xl font-bold leading-snug">
+            <span id="learnedCount">0</span> / <span id="totalCount">0</span> ta ibora o'rganildi
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100 mt-1">
+            Misol gapidagi <strong>har bir ko'k koreyscha so'z ustiga bossang</strong>, uning o'zbekcha tarjimasi, talaffuzi va ovozini ko'rasan!
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="text-right">
+            <div id="progressPercent" class="text-2xl sm:text-3xl font-extrabold">0%</div>
+            <button id="resetProgressBtn" class="text-[11px] text-indigo-100 hover:text-white underline mt-0.5">
+              Qaytadan boshlash
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="w-full h-2 bg-white/25 rounded-full mt-3.5 overflow-hidden">
+        <div id="progressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- LEARN VIEW -->
+    <section id="learnView">
+
+      <!-- Numbered Sets Bar (1., 2., 3., ...) -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 mb-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span>📚</span>
+            <span>To'plamlar (1. 2. 3. ...)</span>
+          </div>
+          <button id="newPackQuickBtn" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
+            + Yangi to'plam ochish
+          </button>
+        </div>
+        <div id="packTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Search & Controls -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="So'z, talaffuz yoki ma'no qidirish (masalan: 야, 도와줘서, rahmat)..."
+            class="w-full pl-10 pr-4 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+          />
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer select-none shrink-0">
+          <input id="showPoliteToggle" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+          <span class="text-xs sm:text-sm font-medium text-slate-700">Hurmatli shaklini ko'rsat</span>
+        </label>
+      </div>
+
+      <!-- Category Chips -->
+      <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+        <p class="text-3xl mb-2">🔍</p>
+        <p class="font-semibold text-slate-700">Hech qanday ibora topilmadi</p>
+        <p class="text-sm text-slate-500 mt-1">Boshqa to'plam yoki qidiruv so'zini sinab ko'r.</p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="phraseGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- GRAMMAR VIEW (Murphy-style visual speaking grammar) -->
+    <section id="grammarView" class="hidden space-y-5">
+      <!-- Intro card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">
+            Gapirish uchun oson grammatika
+          </span>
+          <span class="text-xs font-medium text-slate-500">Chuqur qoidalarsiz • Rasmli uslub</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          3 ta eng kerakli qolip — bugunoq gapir!
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Har bir qoidani kitobdagi kabi rasm, jadval va vaqt chizig'i bilan ko'rsatdik. Istagan misol ustidagi <strong>🔊</strong> tugmasini bosib talaffuzini tingla.
+        </p>
+      </div>
+
+      <!-- UNIT 1: -고 있어 (I am doing) -->
+      <article class="bg-white border-2 border-slate-900/10 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-slate-900 text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-rose-500 text-white px-2.5 py-1 rounded-lg">1-dars</span>
+            <h3 class="text-base sm:text-lg font-extrabold">Hozir qilyapman <span class="text-indigo-200 font-semibold">(-고 있어)</span></h3>
+          </div>
+          <span class="text-xs text-slate-300">Inglizcha: am/is/are -ing</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- 3 Visual mini-scenarios (just like Murphy's Unit 3!) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Eating -->
+            <div class="rounded-2xl border border-slate-200 bg-amber-50/40 p-3.5 text-center flex flex-col justify-between">
+              <div>
+                <div class="inline-block bg-white border border-slate-200 rounded-2xl px-3 py-1 text-xs font-bold text-slate-800 shadow-xs mb-2">
+                  “밥 먹고 있어!”
+                </div>
+                <div class="text-5xl my-1 select-none" aria-hidden="true">🍜</div>
+                <div class="mt-2 space-y-1 text-xs sm:text-sm">
+                  <p class="font-bold text-slate-900">밥 먹<strong>고 있어</strong>.</p>
+                  <p class="text-[11px] text-rose-600 font-semibold">Pab mokgo isso.</p>
+                  <p class="text-slate-700">Ovqat <strong>yeyapti</strong>.</p>
+                  <p class="text-slate-500 text-xs pt-1 border-t border-amber-200/60 mt-1.5">
+                    책 <strong>안</strong> 읽고 있어.<br/>
+                    <span class="text-[11px]">(Kitob o'qimayapti.)</span>
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-speak-text="밥 먹고 있어" class="mt-3 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                🔊 Eshitish
+              </button>
+            </div>
+
+            <!-- Raining -->
+            <div class="rounded-2xl border border-slate-200 bg-sky-50/50 p-3.5 text-center flex flex-col justify-between">
+              <div>
+                <div class="inline-block bg-white border border-slate-200 rounded-2xl px-3 py-1 text-xs font-bold text-slate-800 shadow-xs mb-2">
+                  “비 오고 있어!”
+                </div>
+                <div class="text-5xl my-1 select-none" aria-hidden="true">🌧️</div>
+                <div class="mt-2 space-y-1 text-xs sm:text-sm">
+                  <p class="font-bold text-slate-900">비 오<strong>고 있어</strong>.</p>
+                  <p class="text-[11px] text-rose-600 font-semibold">Pi ogo isso.</p>
+                  <p class="text-slate-700">Yomg'ir <strong>yog'yapti</strong>.</p>
+                  <p class="text-slate-500 text-xs pt-1 border-t border-sky-200/70 mt-1.5">
+                    해 <strong>안</strong> 뜨고 있어.<br/>
+                    <span class="text-[11px]">(Quyosh chiqmayapti.)</span>
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-speak-text="비 오고 있어" class="mt-3 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                🔊 Eshitish
+              </button>
+            </div>
+
+            <!-- Running -->
+            <div class="rounded-2xl border border-slate-200 bg-emerald-50/40 p-3.5 text-center flex flex-col justify-between">
+              <div>
+                <div class="inline-block bg-white border border-slate-200 rounded-2xl px-3 py-1 text-xs font-bold text-slate-800 shadow-xs mb-2">
+                  “우리 뛰고 있어!”
+                </div>
+                <div class="text-5xl my-1 select-none" aria-hidden="true">🏃‍♂️</div>
+                <div class="mt-2 space-y-1 text-xs sm:text-sm">
+                  <p class="font-bold text-slate-900">뛰<strong>고 있어</strong>.</p>
+                  <p class="text-[11px] text-rose-600 font-semibold">Ttvigo isso.</p>
+                  <p class="text-slate-700">Ular <strong>yuguryapti</strong>.</p>
+                  <p class="text-slate-500 text-xs pt-1 border-t border-emerald-200/70 mt-1.5">
+                    걷<strong>고 있지 않아</strong>.<br/>
+                    <span class="text-[11px]">(Yurishmayapti.)</span>
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-speak-text="우리 뛰고 있어" class="mt-3 w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                🔊 Eshitish
+              </button>
+            </div>
+          </div>
+
+          <!-- Boxed Formula Table (like Murphy's rule box) -->
+          <div class="rounded-2xl border-2 border-slate-800 bg-slate-50 p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+              Qolip (Formula) — juda oson:
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-extrabold text-slate-900 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300">Olmosh</span>
+              <span>+</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-900">Fe'l o'zagi</span>
+              <span>+</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white">-고 있어</span>
+              <span class="text-xs font-semibold text-slate-500">(do'stlar)</span>
+              <span class="text-xs font-bold text-indigo-700">/ -고 있어요</span>
+              <span class="text-xs font-semibold text-slate-500">(hurmatli)</span>
+            </div>
+
+            <div class="sm:hidden space-y-2">
+              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-slate-500">나 (Men)</div>
+                  <div class="font-extrabold text-indigo-700 text-sm">나 일하고 있어</div>
+                  <div class="text-xs text-slate-600">Hurmatli: 저 일하고 있어요</div>
+                  <div class="text-xs font-medium text-slate-800 mt-0.5">Men ishlayapman</div>
+                </div>
+                <button type="button" data-speak-text="나 일하고 있어" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-100 text-base shrink-0">🔊</button>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-slate-500">너 (Sen)</div>
+                  <div class="font-extrabold text-indigo-700 text-sm">뭐 하고 있어?</div>
+                  <div class="text-xs text-slate-600">Hurmatli: 뭐 하고 계세요?</div>
+                  <div class="text-xs font-medium text-slate-800 mt-0.5">Nima qilyapsan?</div>
+                </div>
+                <button type="button" data-speak-text="뭐 하고 있어?" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-100 text-base shrink-0">🔊</button>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-slate-500">우리 (Biz)</div>
+                  <div class="font-extrabold text-indigo-700 text-sm">우리 집에 가고 있어</div>
+                  <div class="text-xs text-slate-600">Hurmatli: 저희 집에 가고 있어요</div>
+                  <div class="text-xs font-medium text-slate-800 mt-0.5">Biz uyga ketyapmiz</div>
+                </div>
+                <button type="button" data-speak-text="우리 집에 가고 있어" class="min-w-[44px] min-h-[44px] rounded-xl bg-slate-100 text-base shrink-0">🔊</button>
+              </div>
+              <div class="bg-white border border-rose-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-rose-500">Inkor (Yo'q)</div>
+                  <div class="font-extrabold text-rose-700 text-sm">나 안 보고 있어</div>
+                  <div class="text-xs text-slate-600">Hurmatli: 저 안 보고 있어요</div>
+                  <div class="text-xs font-medium text-slate-800 mt-0.5">Men ko'rmayapman</div>
+                </div>
+                <button type="button" data-speak-text="나 안 보고 있어" class="min-w-[44px] min-h-[44px] rounded-xl bg-rose-50 text-base shrink-0">🔊</button>
+              </div>
+            </div>
+            <div class="hidden sm:block overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[460px]">
+                <thead>
+                  <tr class="border-b border-slate-300 text-slate-500">
+                    <th class="py-2 pr-3 font-semibold">Kim?</th>
+                    <th class="py-2 pr-3 font-semibold">Ko'cha tili</th>
+                    <th class="py-2 pr-3 font-semibold">Hurmatli (ishda)</th>
+                    <th class="py-2 font-semibold">Ma'nosi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-slate-800">나 (Men)</td>
+                    <td class="py-2.5 pr-3"><button type="button" data-speak-text="나 일하고 있어" class="font-bold text-indigo-700 hover:underline text-left">나 일하고 있어 🔊</button></td>
+                    <td class="py-2.5 pr-3 text-slate-700">저 일하고 있어요</td>
+                    <td class="py-2.5 text-slate-600">Men ishlayapman</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-slate-800">너 (Sen)</td>
+                    <td class="py-2.5 pr-3"><button type="button" data-speak-text="뭐 하고 있어?" class="font-bold text-indigo-700 hover:underline text-left">뭐 하고 있어? 🔊</button></td>
+                    <td class="py-2.5 pr-3 text-slate-700">뭐 하고 계세요?</td>
+                    <td class="py-2.5 text-slate-600">Nima qilyapsan?</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-slate-800">우리 (Biz)</td>
+                    <td class="py-2.5 pr-3"><button type="button" data-speak-text="우리 집에 가고 있어" class="font-bold text-indigo-700 hover:underline text-left">우리 집에 가고 있어 🔊</button></td>
+                    <td class="py-2.5 pr-3 text-slate-700">저희 집에 가고 있어요</td>
+                    <td class="py-2.5 text-slate-600">Biz uyga ketyapmiz</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-slate-800">Inkor (Yo'q)</td>
+                    <td class="py-2.5 pr-3"><button type="button" data-speak-text="나 안 보고 있어" class="font-bold text-rose-700 hover:underline text-left">나 <strong>안</strong> 보고 있어 🔊</button></td>
+                    <td class="py-2.5 pr-3 text-slate-700">저 <strong>안</strong> 보고 있어요</td>
+                    <td class="py-2.5 text-slate-600">Men ko'rmayapman</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Murphy-style Timeline + Speech Bubble -->
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 sm:p-5">
+            <div class="max-w-md mx-auto">
+              <div class="bg-white border-2 border-indigo-500 rounded-2xl p-3.5 text-center shadow-sm relative">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1.5">
+                  Aynan HOZIR sodir bo'lyapti!
+                </div>
+                <div class="space-y-1 text-xs sm:text-sm font-bold text-slate-800">
+                  <div>일하<span class="text-rose-600">고 있어</span> <span class="font-normal text-slate-500">(ishlayapman)</span></div>
+                  <div>기다리<span class="text-rose-600">고 있어</span> <span class="font-normal text-slate-500">(kutyapman)</span></div>
+                  <div>집에 가<span class="text-rose-600">고 있어</span> <span class="font-normal text-slate-500">(uyga ketyapman)</span></div>
+                  <div>안 자<span class="text-rose-600">고 있어</span> <span class="font-normal text-slate-500">(uxlamayapman)</span></div>
+                </div>
+                <div class="w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-indigo-500 rotate-45 mx-auto -mb-5 mt-2"></div>
+              </div>
+
+              <div class="mt-7 flex items-center gap-2 text-[11px] sm:text-xs font-bold">
+                <span class="text-slate-500 whitespace-nowrap">◀ O'tgan</span>
+                <div class="flex-1 timeline-line rounded-full"></div>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white whitespace-nowrap">HOZIR (지금)</span>
+                <div class="flex-1 timeline-line rounded-full"></div>
+                <span class="text-slate-500 whitespace-nowrap">Kelajak ▶</span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-indigo-200/70 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-slate-900">잠깐만, 나 일하고 있어.</div>
+                  <div class="text-[11px] text-rose-600 font-medium">Chamkanman, na ilhago isso.</div>
+                  <div class="text-slate-600 text-xs">Bir daqiqa, men ishlayapman.</div>
+                </div>
+                <button type="button" data-speak-text="잠깐만, 나 일하고 있어" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm shrink-0">🔊</button>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-slate-900">지금 가고 있어!</div>
+                  <div class="text-[11px] text-rose-600 font-medium">Chigim kago isso!</div>
+                  <div class="text-slate-600 text-xs">Hozir ketyapman! (yo'ldaman)</div>
+                </div>
+                <button type="button" data-speak-text="지금 가고 있어" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm shrink-0">🔊</button>
+              </div>
+            </div>
+
+            <p class="text-xs text-indigo-900 mt-3 bg-indigo-100/80 rounded-xl px-3 py-2">
+              <strong>Ko'cha siri:</strong> Shoshilganda koreyslar <em>-고 있어</em> ni qisqartirib, shunchaki <strong>“지금 가!”</strong> (Chigim ka! — hozir ketyapman) yoki <strong>“밥 먹어”</strong> (Pab mogo — ovqat yeyapman) deb ham aytadi.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNIT 2: 3 ta asosiy zamon -->
+      <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-indigo-700 text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 text-white px-2.5 py-1 rounded-lg">2-dars</span>
+            <h3 class="text-base sm:text-lg font-extrabold">3 ta zamon bir qarashda</h3>
+          </div>
+          <span class="text-xs text-indigo-100">Qildim • Qilyapman • Qilaman</span>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-3">
+          <p class="text-xs sm:text-sm text-slate-600">
+            Gaplashishda eng ko'p kerak bo'ladigan 3 ta vaqt — bitta fe'l ustida farqini ko'r:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">◀ O'tgan (qildim)</div>
+              <div class="text-sm font-extrabold text-indigo-700 mb-2">-았어 / -었어</div>
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>먹었어</strong> (mogosso) — yedim</span>
+                  <button type="button" data-speak-text="먹었어" class="px-2 py-1 rounded bg-white border border-slate-200">🔊</button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>갔어</strong> (kasso) — ketdim / bordim</span>
+                  <button type="button" data-speak-text="갔어" class="px-2 py-1 rounded bg-white border border-slate-200">🔊</button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>일했어</strong> (ilhesso) — ishladim</span>
+                  <button type="button" data-speak-text="일했어" class="px-2 py-1 rounded bg-white border border-slate-200">🔊</button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border-2 border-indigo-400 bg-indigo-50/40 p-3.5">
+              <div class="text-[11px] font-bold uppercase text-indigo-600 mb-1">● Hozir (qilyapman)</div>
+              <div class="text-sm font-extrabold text-indigo-700 mb-2">-고 있어 / -아·어</div>
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>먹고 있어</strong> (mokgo isso) — yeyapman</span>
+                  <button type="button" data-speak-text="먹고 있어" class="px-2 py-1 rounded bg-white border border-indigo-200">🔊</button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>가고 있어</strong> (kago isso) — ketyapman</span>
+                  <button type="button" data-speak-text="가고 있어" class="px-2 py-1 rounded bg-white border border-indigo-200">🔊</button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>일하고 있어</strong> (ilhago isso) — ishlayapman</span>
+                  <button type="button" data-speak-text="일하고 있어" class="px-2 py-1 rounded bg-white border border-indigo-200">🔊</button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-emerald-50/40 p-3.5">
+              <div class="text-[11px] font-bold uppercase text-emerald-700 mb-1">Kelajak (qilaman) ▶</div>
+              <div class="text-sm font-extrabold text-emerald-700 mb-2">-ㄹ게 / -ㄹ 거야</div>
+              <ul class="space-y-2 text-xs sm:text-sm">
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>먹을게</strong> (mogilge) — yeyman</span>
+                  <button type="button" data-speak-text="먹을게" class="px-2 py-1 rounded bg-white border border-emerald-200">🔊</button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>갈게</strong> (kalge) — boraman / ketaman</span>
+                  <button type="button" data-speak-text="갈게" class="px-2 py-1 rounded bg-white border border-emerald-200">🔊</button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span><strong>할게</strong> (halge) — qilaman</span>
+                  <button type="button" data-speak-text="할게" class="px-2 py-1 rounded bg-white border border-emerald-200">🔊</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">
+            Hurmatli gapirmoqchi bo'lsang, oxiriga shunchaki <strong>요 (yo)</strong> qo'sh: <em>먹었어요</em> (yedim), <em>먹고 있어요</em> (yeyapman), <em>먹을게요</em> (yeyman).
+          </p>
+        </div>
+      </article>
+
+      <!-- UNIT 3: 안 vs 못 -->
+      <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-rose-600 text-white px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 text-white px-2.5 py-1 rounded-lg">3-dars</span>
+            <h3 class="text-base sm:text-lg font-extrabold">«Yo'q / Qilmayman» — 안 va 못</h3>
+          </div>
+          <span class="text-xs text-rose-100">Fe'l oldiga qo'yiladi!</span>
+        </div>
+
+        <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-xl font-extrabold text-rose-700">안 (An) + Fe'l</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1"><strong>Xohlamayman / Qilmayman</strong> (o'zimning qarorim)</p>
+              <div class="mt-2.5 space-y-1 text-xs sm:text-sm">
+                <div><strong>안 가</strong> (An ga) — Bormayman</div>
+                <div><strong>안 먹어</strong> (An mogo) — Yemayman</div>
+              </div>
+            </div>
+            <button type="button" data-speak-text="안 가. 안 먹어" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+              🔊 Eshitish
+            </button>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-xl font-extrabold text-amber-800">못 (Mot) + Fe'l</div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1"><strong>Qila olmayman</strong> (vaqt yo'q, imkon yo'q)</p>
+              <div class="mt-2.5 space-y-1 text-xs sm:text-sm">
+                <div><strong>못 가</strong> (Mot ka) — Bora olmayman</div>
+                <div><strong>못 먹어</strong> (Mot mogo) — Yeya olmayman</div>
+              </div>
+            </div>
+            <button type="button" data-speak-text="못 가. 못 먹어" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+              🔊 Eshitish
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PRONOUNS VIEW (Olmoshlar + Mini Gap Tuzgich) -->
+    <section id="pronounsView" class="hidden space-y-5">
+      <!-- Intro -->
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-900 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-200 bg-white/10 px-2.5 py-1 rounded-full">
+          Olmoshlar (Men, Sen, U, Biz...)
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold mt-2">
+          Koreyslar bilan gaplashishda olmoshlar
+        </h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1 leading-relaxed">
+          Muhim sir: koreys tilida <strong>“sen” (너)</strong> so'zini faqat yaqin do'st yoki o'zingdan kichiklarga ishlat. Kattalarga yoki boshliqqa doim <strong>사장님</strong> (boshliq), <strong>형</strong> (aka), <strong>누나</strong> (opa) yoki ismini ayt!
+        </p>
+      </div>
+
+      <!-- Mini Sentence Builder -->
+      <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">
+            🧩 O'zing qisqa gap tuzib ko'r
+          </h3>
+          <div class="flex items-center bg-slate-100 p-0.5 rounded-lg text-xs font-semibold">
+            <button type="button" id="builderCasualBtn" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-xs">Ko'cha</button>
+            <button type="button" id="builderPoliteBtn" class="px-2.5 py-1 rounded-md text-slate-600">Hurmatli</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">1. Kim? (Olmoshni tanla)</div>
+            <div id="builderSubjectRow" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">2. Nima qilyapti? (Harakatni tanla)</div>
+            <div id="builderVerbRow" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div id="builderResultKorean" class="text-2xl sm:text-3xl font-extrabold text-slate-900">—</div>
+            <div id="builderResultPron" class="text-xs sm:text-sm font-semibold text-rose-600 mt-0.5">—</div>
+            <div id="builderResultMeaning" class="text-sm font-bold text-slate-700 mt-1">—</div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" id="builderListenBtn" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+              🔊 Eshitish
+            </button>
+            <button type="button" id="builderListenSlowBtn" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold transition">
+              🐢
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pronouns Grid -->
+      <div id="pronounsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden">
+      <div class="max-w-xl mx-auto bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+            Tezkor sinov
+          </span>
+          <div class="text-sm font-semibold text-slate-700">
+            Natija: <span id="quizScore" class="text-emerald-600">0</span> / <span id="quizTotal">0</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center mb-5">
+          <p class="text-xs text-slate-500 mb-1.5">Bu ko'cha tili iborasi nimani anglatadi?</p>
+          <div id="quizKorean" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-1.5">
+            —
+          </div>
+          <div id="quizPronunciation" class="text-sm font-medium text-indigo-600 mb-3">
+            —
+          </div>
+          <button id="quizListenBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+            <span>🔊</span> Tinglash
+          </button>
+        </div>
+
+        <div id="quizOptions" class="grid grid-cols-1 gap-2.5 mb-4"></div>
+
+        <div id="quizFeedback" class="hidden rounded-xl p-3 text-sm font-medium mb-4"></div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button id="quizNextBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition disabled:opacity-40" disabled>
+            Keyingi savol →
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add Word / Pack Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-xl border border-slate-200 overflow-hidden pb-[env(safe-area-inset-bottom)]">
+      <div class="sm:hidden w-10 h-1 bg-slate-300 rounded-full mx-auto mt-2.5"></div>
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Yangi so'z saqlash</h3>
+        <button id="closeAddModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg">
+          ×
+        </button>
+      </div>
+
+      <form id="addPhraseForm" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Qaysi to'plamga saqlansin? (1., 2., 3. ...)</label>
+          <select id="inputPack" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+        </div>
+
+        <div id="newPackTitleWrap" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Yangi to'plam nomi (ixtiyoriy)</label>
+          <input id="inputNewPackTitle" type="text" placeholder="Masalan: Ishdagi yangi so'zlar" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Koreyscha *</label>
+            <input id="inputKorean" type="text" required placeholder="예: 알겠어" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Talaffuzi *</label>
+            <input id="inputPron" type="text" required placeholder="Algesso" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">O'zbekcha ma'nosi *</label>
+          <input id="inputMeaning" type="text" required placeholder="Tushundim / Bo'pti" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kategoriya</label>
+          <input id="inputCategory" type="text" value="Mening so'zlarim" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Misol gap (ixtiyoriy)</label>
+          <input id="inputExample" type="text" placeholder="응, 알겠어! — Ha, tushundim!" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Hurmatli shakli (ixtiyoriy)</label>
+          <input id="inputPolite" type="text" placeholder="알겠습니다 (Algessumnida)" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" id="cancelAddBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+            Bekor qilish
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Saqlash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Word Translation Popover Modal (for tapping any Korean word in Misol) -->
+  <div id="wordModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/45 backdrop-blur-[1px] sm:p-4">
+    <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+      <div class="sm:hidden w-10 h-1 bg-slate-300 rounded-full mx-auto -mt-2 mb-3"></div>
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
+            So'z tarjimasi
+          </span>
+          <div id="wordModalKorean" class="text-3xl font-extrabold text-slate-900 mt-1.5">—</div>
+          <div id="wordModalPron" class="text-sm font-semibold text-rose-600 mt-0.5">—</div>
+        </div>
+        <button id="closeWordModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-lg">
+          ×
+        </button>
+      </div>
+      <div id="wordModalMeaning" class="text-base font-bold text-slate-800 mt-2">
+        —
+      </div>
+      <div id="wordModalGrammar" class="hidden mt-2.5 rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs space-y-1">
+        <div class="font-extrabold uppercase tracking-wider text-indigo-700 text-[10px]">
+          Qo'shimcha va Grammatika
+        </div>
+        <div id="wordModalBreakdown" class="font-bold text-slate-900 text-sm"></div>
+        <div id="wordModalRule" class="text-indigo-900 font-medium"></div>
+      </div>
+      <p id="wordModalNote" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+        —
+      </p>
+      <div class="flex gap-2 mt-4">
+        <button id="wordModalListenBtn" class="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+          🔊 Eshitish
+        </button>
+        <button id="wordModalListenSlowBtn" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          🐢 Sekin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-4 gap-1">
+      <button type="button" data-tab-target="learn" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 text-indigo-600 font-bold text-[11px]">
+        <span class="text-lg leading-none mb-0.5">💬</span>
+        <span>So'zlar</span>
+      </button>
+      <button type="button" data-tab-target="grammar" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 text-slate-500 font-medium text-[11px]">
+        <span class="text-lg leading-none mb-0.5">📐</span>
+        <span>Grammatika</span>
+      </button>
+      <button type="button" data-tab-target="pronouns" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 text-slate-500 font-medium text-[11px]">
+        <span class="text-lg leading-none mb-0.5">👥</span>
+        <span>Olmoshlar</span>
+      </button>
+      <button type="button" data-tab-target="quiz" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 text-slate-500 font-medium text-[11px]">
+        <span class="text-lg leading-none mb-0.5">🎯</span>
+        <span>Sinov</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Dictionary for clicking ANY Korean word inside Misol (example) sentences!
+    const WORD_GLOSSARY = {
+      '야': { pron: 'Ya', meaning: 'Hoy! / Ey!', note: "Do'stlar yoki kichiklarni chaqirish." },
+      '잠깐만': { pron: 'Chamkanman', meaning: 'Bir daqiqa / Shoshma', note: "O'zak: 잠깐 (bir lahza)." },
+      '어': { pron: 'O', meaning: 'O / Ha / Voy', note: "Gapni boshlashda tabiiy tovush." },
+      '왔어': { pron: 'Vasso', meaning: 'Keldingmi? / Keldim', note: "O'zak: 오다 (kelmoq)." },
+      '밥': { pron: 'Pab', meaning: 'Ovqat / Guruch', note: "Koreyslar ovqatni umuman 밥 deb atashadi." },
+      '먹었어': { pron: 'Mogosso', meaning: 'Yedingmi? / Yedim', note: "Koreyadagi eng ko'p ishlatiladigan savol.", grammar: { breakdown: '먹다 (yemoq) + -었어', rule: 'O‘tgan zamon (-았/었어, ko‘cha tili)' } },
+      '오늘': { pron: 'Onil', meaning: 'Bugun', note: "Vaqt bildiruvchi so'z." },
+      '재밌었어': { pron: 'Chemissosso', meaning: "Qiziqarli bo'ldi / Zo'r bo'ldi", note: "O'zak: 재미있다 (qiziq bo'lmoq)." },
+      '잘': { pron: 'Chal', meaning: 'Yaxshi', note: "Harakat oldidan keladi." },
+      '가': { pron: 'Ga / Ka', meaning: 'Bor / Ket', note: "O'zak: 가다 (bormoq)." },
+      '나': { pron: 'Na', meaning: 'Men', note: "Ko'cha tili shakli (hurmatli: 저 cho)." },
+      '먼저': { pron: 'Monjo', meaning: 'Oldinroq / Birinchi', note: "Boshqalardan avval." },
+      '갈게': { pron: 'Kalge', meaning: 'Ketaman / Ketaveraman', note: "O'zingning qaroring/va'dangni aytganda.", grammar: { breakdown: '가다 (bormoq) + -ㄹ게', rule: 'Kelajak / va’da qo‘shimchasi (-ㄹ/을게)' } },
+      '오랜만이야': { pron: 'Orenmaniya', meaning: "Ko'rishmaganimizga ancha bo'ldi!", note: "Uzoq tanaffusdan keyin salom." },
+      '지냈어': { pron: 'Chinesso', meaning: "Yuribsanmi / O'tkazding", note: "O'zak: 지내다 (vaqt o'tkazmoq, yashamoq)." },
+      '형': { pron: 'Hyong', meaning: 'Aka', note: "O'g'il bola o'zidan katta o'g'il bolaga aytadi." },
+      '같이': { pron: 'Kachi', meaning: 'Birga', note: "Birgalikda harakat qilish." },
+      '먹을래': { pron: 'Mogille', meaning: 'Yeysanmi? / Yeymizmi?', note: "Do'stga biror narsa taklif qilganda.", grammar: { breakdown: '먹다 (yemoq) + -을래', rule: 'Xohish / taklif (-ㄹ/을래)' } },
+      '지금': { pron: 'Chigim', meaning: 'Hozir', note: "Ayni payt." },
+      '뭐': { pron: 'Mvo', meaning: 'Nima', note: "Eng ko'p ishlatiladigan savol so'z." },
+      '해': { pron: 'He', meaning: 'Qil / Qilyapsan', note: "O'zak: 하다 (qilmoq)." },
+      '심심해': { pron: 'Shimshimhe', meaning: 'Zerikyapman / Zerikarli', note: "O'zak: 심심하다 (zerikmoq)." },
+      '나도': { pron: 'Nado', meaning: 'Men ham', note: "Birovga qo'shilmoqchi bo'lsang aytasan.", grammar: { breakdown: '나 (men) + -도', rule: '«-도» qo‘shimchasi (= ham)' } },
+      '시간': { pron: 'Shigan', meaning: 'Vaqt', note: "Soat yoki bo'sh vaqt." },
+      '없어': { pron: 'Opso', meaning: "Yo'q", note: "O'zak: 없다 (bo'lmaslik)." },
+      '빨리': { pron: 'Ppalli', meaning: 'Tez / Tezroq', note: "Shoshilishni bildiradi." },
+      '가자': { pron: 'Kaja', meaning: 'Ketdik! / Yur!', note: "O'zak: 가다 + -자 (qani qilaylik)." },
+      '아': { pron: 'A', meaning: 'Eh / Voy / A', note: "His-hayajon tovushi." },
+      '진짜': { pron: 'Chinja', meaning: 'Rostdan / Haqiqatan', note: "So'zlashuvda «juda» ma'nosida ham keladi." },
+      '배고파': { pron: 'Pegopa', meaning: 'Qornim ochdi', note: "O'zak: 배 (qorin) + 고프다 (och bo'lmoq)." },
+      '먹을까': { pron: 'Mogilkka', meaning: 'Yesakmikan? / Nima yesak?', note: "Birga qaror qilganda ishlatiladi.", grammar: { breakdown: '먹다 (yemoq) + -을까', rule: 'Maslahat / taklif savoli (-ㄹ/을까?)' } },
+      '응': { pron: 'Ing / Ung', meaning: 'Ha', note: "Ko'cha tilida «네» (ne) o'rniga." },
+      '알았어': { pron: 'Arasso', meaning: "Tushundim / Bo'pti", note: "O'zak: 알다 (bilmoq)." },
+      '이따': { pron: 'Itta', meaning: 'Keyinroq / Birozdan keyin', note: "Bugun biroz o'tib." },
+      '봐': { pron: 'Bva / Pva', meaning: "Ko'rishaylik / Qara", note: "O'zak: 보다 (ko'rmoq)." },
+      '대박': { pron: 'Tebak', meaning: "Dahshat! / Zo'r!", note: "Katta muvaffaqiyat yoki hayrat." },
+      '이거': { pron: 'Igo', meaning: 'Bu / Mana bu', note: "이것 (bu narsa) ning qisqasi." },
+      '맛있어': { pron: 'Mashisso', meaning: 'Mazali', note: "O'zak: 맛 (ta'm) + 있다 (bor)." },
+      '못': { pron: 'Mot', meaning: 'Olmayman / Qila olmayman', note: "Qurb yetmaslik inkori." },
+      '믿겠어': { pron: 'Midgesso', meaning: 'Ishonaman / Ishonolmayapman', note: "O'zak: 믿다 (ishonmoq)." },
+      '헐': { pron: 'Hol', meaning: "Voy! / Yo'g'e!", note: "Shok yoki kutilmagan xabarga reaksiya." },
+      '진짜야': { pron: 'Chinjaya', meaning: 'Rostdanmi? / Jiddiymi?', note: "진짜 + 야 (savol/tasdiq)." },
+      '어떡해': { pron: 'Ottoke', meaning: 'Endi nima qilamiz?', note: "어떻게 해 (qanday qilaman) ning qisqasi." },
+      '괜찮아': { pron: 'Kvenchana', meaning: "Hechqisi yo'q / Tuzukmisan", note: "O'zak: 괜찮다." },
+      '아파': { pron: 'Apa', meaning: "Og'riyapti / Kasal", note: "O'zak: 아프다 (og'rimoq)." },
+      '보여': { pron: 'Boyo / Poyo', meaning: "Ko'rinyapti / O'xshayapti", note: "O'zak: 보이다 (ko'rinmoq)." },
+      '아이고': { pron: 'Aygo', meaning: "Voy-bo'! / Eh!", note: "Charchoq yoki hayrat." },
+      '허리야': { pron: 'Horiya', meaning: 'Belim-ey!', note: "허리 (bel) + 야." },
+      '이게': { pron: 'Ige', meaning: 'Bu (narsa)', note: "이것이 ning so'zlashuv qisqasi." },
+      '만': { pron: 'Man', meaning: "O'n ming (10 000)", note: "Koreys son birligi." },
+      '원이라고': { pron: 'Vonirago', meaning: 'von deysanmi? / vonmi?', note: "원 (pul birligi) + -이라고 (aytilishicha)." },
+      '말도': { pron: 'Maldo', meaning: 'Gap ham / So‘z ham', note: "말 (gap) + 도 (ham)." },
+      '안': { pron: 'An', meaning: 'Emas / Yo‘q (inkor)', note: "Xohish/qaror inkori (안 가 = bormayman).", grammar: { breakdown: '안 + Fe’l', rule: 'Inkor qoidasi (don’t / won’t)' } },
+      '돼': { pron: 'Dve', meaning: "Bo'ladi", note: "O'zak: 되다. 말도 안 돼 = bo'lishi mumkin emas." },
+      '오늘도': { pron: 'Onildo', meaning: 'Bugun ham', note: "Ish tugaganda «오늘도 수고했어!» deyiladi.", grammar: { breakdown: '오늘 (bugun) + -도', rule: '«-도» qo‘shimchasi (= ham)' } },
+      '수고했어': { pron: 'Sugo hesso', meaning: "Charchamading / Zo'r ishlading", note: "수고 (mehnat) + 했어 (qilding)." },
+      '파이팅': { pron: 'Paiting', meaning: "Bo'sh kelma! / Olg'a!", note: "Inglizcha fighting dan olingan." },
+      '이따가': { pron: 'Ittaga', meaning: 'Keyinroq', note: "이따 bilan bir xil." },
+      '치맥': { pron: 'Chimek', meaning: 'Tovuq va pivo', note: "치킨 (tovuq) + 맥주 (pivo) qisqarmasi." },
+      '어때': { pron: 'Otte', meaning: 'Qanday? / Nima deysan?', note: "Taklif qilganda ishlatiladi." },
+      '콜': { pron: 'Kol', meaning: "Kelishdik! / Gap yo'q!", note: "Inglizcha call dan." },
+      '빨리빨리': { pron: 'Ppalli-ppalli', meaning: 'Tezroq-tezroq!', note: "Shoshilish iborasi." },
+      '늦어서': { pron: 'Nijoso', meaning: 'Kechikkanim uchun', note: "Kechikib kelganda «늦어서 미안해» deyiladi.", grammar: { breakdown: '늦다 (kechikmoq) + -어서', rule: 'Sabab qo‘shimchasi (-아/어서 = ...gani uchun)' } },
+      '미안해': { pron: 'Mianhe', meaning: 'Kechir / Uzr', note: "Do'stlardan uzr so'rash." },
+      '도와줘서': { pron: 'Tovajvoso', meaning: 'Yordam berganing uchun', note: "Do'stlarga ham, hurmatli gaplarda ham ko'p ishlatiladi.", grammar: { breakdown: '돕다 (yordam) + 주다 (bermoq) + -어서', rule: 'Sabab qo‘shimchasi (-아/어서 = ...gani uchun)' } },
+      '고마워': { pron: 'Komavo', meaning: 'Rahmat', note: "Yaqin do'stlarga rahmat aytish." },
+      '뭐야': { pron: 'Mvoya', meaning: 'Nima bu? / Nima gap?', note: "뭐 (nima) + 야." },
+      '됐어': { pron: 'Tvesso', meaning: "Bo'ldi, kerak emas!", note: "O'zak: 되다 (bo'lmoq)." },
+      '내가': { pron: 'Nega', meaning: 'Men (o‘zim)', note: "나 + 가 (ega qo'shimchasi)." },
+      '할게': { pron: 'Halge', meaning: 'Qilaman', note: "O'zing qilmoqchi bo'lganingda yoki va'da berganda.", grammar: { breakdown: '하다 (qilmoq) + -ㄹ게', rule: 'Kelajak / va’da qo‘shimchasi (ko‘cha tili)' } },
+
+      // Extra words & suffixes from Grammar section
+      '먹고': { pron: 'Mokgo', meaning: 'Yeyap (jarayon)', note: "Keyin «있어 / 있어요» kelganda «yeyapman» bo'ladi.", grammar: { breakdown: '먹다 (yemoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '먹어': { pron: 'Mogo', meaning: 'Yeyapman / Ye!', note: "So'zlashuvda hozirgi zamon va buyruq sifatida ham ishlatiladi.", grammar: { breakdown: '먹다 (yemoq) + -어', rule: 'Hozirgi zamon / oddiy ko‘cha shakli (-아/어)' } },
+      '먹었어요': { pron: 'Mogossoyo', meaning: 'Yedim (hurmatli)', note: "Kattalar yoki ishxonada hurmat bilan aytish.", grammar: { breakdown: '먹다 (yemoq) + -었어 + -요', rule: 'O‘tgan zamon (-았/었어) + hurmat (-요)' } },
+      '먹을게': { pron: 'Mogilge', meaning: 'Yeyman (do‘stlar bilan)', note: "Yaqin do'stlarga «hozir yeyman / olib yeyman» deganda.", grammar: { breakdown: '먹다 (yemoq) + -을게', rule: 'Kelajak / va’da qo‘shimchasi (-ㄹ/을게)' } },
+      '먹을게요': { pron: 'Mogilgeyo', meaning: 'Yeyman (hurmatli)', note: "Boshliq yoki kattalarga muloyim va'da/kelajak.", grammar: { breakdown: '먹다 (yemoq) + -을게 + -요', rule: 'Kelajak / va’da (-ㄹ/을게) + hurmat (-요)' } },
+      '갔어': { pron: 'Kasso', meaning: 'Ketdim / Bordim', note: "O'tgan voqeani aytishda juda ko'p ishlatiladi.", grammar: { breakdown: '가다 (bormoq) + -았어', rule: 'O‘tgan zamon (-았/었어) — 가 + 았어 = 갔어' } },
+      '가고': { pron: 'Kago', meaning: 'Ketyap (jarayon)', note: "«가고 있어» bo'lib «ketyapman» degan ma'no beradi.", grammar: { breakdown: '가다 (bormoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '일하': { pron: 'Ilha', meaning: 'Ishla- (o‘zak)', note: "«일하다» fe'lining qo'shimcha ulanadigan o'zagi.", grammar: { breakdown: '일 (ish) + 하다 (qilmoq)', rule: 'Fe’l o‘zagi (qo‘shimchasiz qism)' } },
+      '일하고': { pron: 'Ilhago', meaning: 'Ishlayap (jarayon)', note: "«일하고 있어» = «ishlayapman».", grammar: { breakdown: '일하다 (ishlamoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '일했어': { pron: 'Ilhesso', meaning: 'Ishladim', note: "«어제 일했어» — kecha ishladim.", grammar: { breakdown: '일하다 (ishlamoq) + -였어/했어', rule: 'O‘tgan zamon (하다 → 했어)' } },
+      '있어': { pron: 'Isso', meaning: 'Bor / ...yapti', note: "«-고» dan keyin kelsa «hozir qilyapman» ma'nosini beradi.", grammar: { breakdown: '있다 (bo‘lmoq/bor) + -어', rule: 'Hozirgi davom zamon (-고 있어) yordamchi fe’li' } },
+      '있어요': { pron: 'Issoyo', meaning: 'Bor / ...yapti (hurmatli)', note: "Do'stlar bilan «있어», kattalar bilan «있어요».", grammar: { breakdown: '있다 + -어 + -요', rule: 'Hozirgi davom zamon + hurmat (-요)' } },
+      '있지': { pron: 'Itji', meaning: '...yapti (inkor ichida)', note: "«걷고 있지 않아» = «yurmayapti».", grammar: { breakdown: '있다 + -지 (않다)', rule: 'Inkor qolipi (-지 않다)' } },
+      '않아': { pron: 'Ana', meaning: 'Emas / ...mayapti', note: "«-지 않아» shaklida inkor qiladi.", grammar: { breakdown: '않다 (bo‘lmaslik) + -아', rule: 'Rasmiyroq inkor (-지 않아)' } },
+      '비': { pron: 'Pi', meaning: 'Yomg‘ir', note: "«비 오고 있어» — yomg'ir yog'yapti." },
+      '오': { pron: 'O', meaning: 'Kel- / Yog‘- (o‘zak)', note: "«오다» (kelmoq / yomg'ir yog'moq) o'zagi." },
+      '오고': { pron: 'Ogo', meaning: 'Kelyap / Yog‘yap', note: "«비 오고 있어» = «yomg'ir yog'yapti».", grammar: { breakdown: '오다 (kelmoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '해': { pron: 'He', meaning: 'Quyosh / Qil', note: "«해 안 뜨고 있어» da «quyosh» ma'nosida; fe'lda «qil»." },
+      '뜨고': { pron: 'Ttigo', meaning: 'Chiqyap / Porlayap', note: "«해 뜨다» — quyosh chiqmoq.", grammar: { breakdown: '뜨다 (chiqmoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '책': { pron: 'Chek', meaning: 'Kitob', note: "«책 읽고 있어» — kitob o'qiyapman." },
+      '읽고': { pron: 'Ikgo', meaning: 'O‘qiyap (jarayon)', note: "«읽다» (o'qimoq) fe'lining -고 shakli.", grammar: { breakdown: '읽다 (o‘qimoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '뛰': { pron: 'Ttvi', meaning: 'Yugur- (o‘zak)', note: "«뛰다» (yugurmoq / sakramoq) o'zagi." },
+      '뛰고': { pron: 'Ttvigo', meaning: 'Yuguryap (jarayon)', note: "«우리 뛰고 있어» — biz yuguryapmiz.", grammar: { breakdown: '뛰다 (yugurmoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '걷': { pron: 'Kot', meaning: 'Yur- (o‘zak)', note: "«걷다» (piyoda yurmoq) fe'lining o'zagi." },
+      '기다리': { pron: 'Kidari', meaning: 'Kut- (o‘zak)', note: "«기다리다» (kutmoq) fe'lining o'zagi." },
+      '자': { pron: 'Cha', meaning: 'Uxla- (o‘zak)', note: "«자다» (uxlamoq) — «안 자고 있어» (uxlamayapman)." },
+      '보고': { pron: 'Pogo', meaning: 'Ko‘ryap / Qarayap', note: "«보다» (ko'rmoq) fe'lining -고 shakli.", grammar: { breakdown: '보다 (ko‘rmoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '집에': { pron: 'Chibe', meaning: 'Uyga / Uyda', note: "«집에 가고 있어» — uyga ketyapman.", grammar: { breakdown: '집 (uy) + -에', rule: 'Jo‘nalish / o‘rin kelishigi (-에 = -ga / -da)' } },
+      '하고': { pron: 'Hago', meaning: 'Qilyap (jarayon)', note: "«뭐 하고 있어?» — nima qilyapsan?", grammar: { breakdown: '하다 (qilmoq) + -고', rule: 'Hozirgi davom zamon (-고 있어) qismi' } },
+      '계세요': { pron: 'Keseyo', meaning: 'Qilyapsiz / O‘tiribsiz (hurmatli)', note: "«있어요» ning eng hurmatli shakli (boshliqqa).", grammar: { breakdown: '계시다 (있으시다) + -어요', rule: 'Hurmatli mavjudlik fe’li (-고 계세요)' } },
+      '너': { pron: 'No', meaning: 'Sen', note: "Faqat tengdosh do'st yoki kichiklarga aytiladi. Kattalarga aslo ishlatma!" },
+      '우리': { pron: 'Uri', meaning: 'Biz', note: "Koreyslar «bizning» ma'nosida juda ko'p ishlatadi." },
+      '저': { pron: 'Cho', meaning: 'Men (hurmatli)', note: "Ishxonada, boshliq va kattalar bilangaplashganda." },
+      '저희': { pron: 'Chohi', meaning: 'Biz (hurmatli/kamtar)', note: "Kattalar yoki mijozlar bilan gaplashganda «우리» o'rniga." },
+      '고': { pron: 'Go', meaning: '-yap / va', note: "Fe'l o'zagiga qo'shilib jarayonni bildiradi.", grammar: { breakdown: 'Fe’l o‘zagi + -고 있어', rule: 'Hozirgi davom zamon (am/is/are -ing)' } },
+      '았어': { pron: 'Asso', meaning: '-dim / -di (o‘tgan zamon)', note: "O'zakda ㅏ yoki ㅗ unlisi bo'lsa qo'shiladi (가다 → 갔어).", grammar: { breakdown: 'Fe’l o‘zagi + -았어', rule: 'O‘tgan zamon (ko‘cha tili)' } },
+      '었어': { pron: 'Osso', meaning: '-dim / -di (o‘tgan zamon)', note: "O'zakda boshqa unlilar bo'lsa qo'shiladi (먹다 → 먹었어).", grammar: { breakdown: 'Fe’l o‘zagi + -었어', rule: 'O‘tgan zamon (ko‘cha tili)' } },
+      '게': { pron: 'Ge', meaning: '-aman (va’da/kelajak)', note: "«갈게» (boraman), «할게» (qilaman).", grammar: { breakdown: 'Fe’l o‘zagi + -ㄹ게', rule: 'Kelajak / va’da qo‘shimchasi' } },
+      '거야': { pron: 'Koya', meaning: '-aman / -moqchi (kelajak)', note: "Reja yoki taxminni bildiradi (갈 거야 — boraman).", grammar: { breakdown: 'Fe’l o‘zagi + -ㄹ 거야', rule: 'Kelajak zamon / reja (ko‘cha tili)' } },
+      '요': { pron: 'Yo', meaning: '(Hurmat qo‘shimchasi)', note: "Ko'cha tili gapi oxiriga qo'shilsa, darrov hurmatli bo'ladi.", grammar: { breakdown: 'Ko‘cha shakli + -요', rule: 'Hurmatli so‘zlashuv (해요체)' } },
+      '못': { pron: 'Mot', meaning: 'Qila olmayman (imkon yo‘q)', note: "Fe'l oldiga qo'yiladi: 못 가 (bora olmayman).", grammar: { breakdown: '못 + Fe’l', rule: 'Imkoniyat inkori (can’t)' } },
+      '먹': { pron: 'Mok', meaning: 'Ye- (o‘zak)', note: "«먹다» (yemoq) fe'lining o'zagi." }
+    };
+
+    // Built-in packs: Pack 1 has 10 phrases, Pack 2 has 15 phrases (total 25)
+    const DEFAULT_PACKS = [
+      { id: 1, title: "1. Asosiy 10 ta so'z" },
+      { id: 2, title: "2. Kundalik 15 ta so'z" }
+    ];
+
+    const DEFAULT_PHRASES = [
+      // Pack 1 — 10 ta asosiy so'z
+      {
+        id: 'salom-1',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '야!',
+        pron: 'Ya!',
+        meaning: 'Hoy! / Ey!',
+        context: "Yaqin do'stlarni yoki o'zingdan kichiklarni chaqirishda ishlatiladi. Notanish yoki katta odamlarga aslo aytilmaydi.",
+        polite: '저기요 (Chogiyo) — Kechirasiz / Hoy',
+        example: '야, 잠깐만! — Hoy, bir daqiqa!'
+      },
+      {
+        id: 'salom-2',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '어, 왔어?',
+        pron: 'O, vasso?',
+        meaning: 'O, keldingmi?',
+        context: "Do'sting yoki hamkasbing kirib kelganda «salom» o'rniga juda tabiiy eshitiladi.",
+        polite: '오셨어요? (Oshossoyo?) — Keldingizmi?',
+        example: '어, 왔어? 밥 먹었어? — O, keldingmi? Ovqat yedingmi?'
+      },
+      {
+        id: 'salom-3',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '잘 가!',
+        pron: 'Chal ga!',
+        meaning: 'Yaxshi bor! / Bo‘pti, xayr!',
+        context: "Ketayotgan do'stingga xayrlashayotganda aytiladi.",
+        polite: '안녕히 가세요 (Annyonghi kaseyo)',
+        example: '오늘 재밌었어, 잘 가! — Bugun zo‘r bo‘ldi, yaxshi bor!'
+      },
+      {
+        id: 'salom-4',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '나 먼저 갈게',
+        pron: 'Na monjo kalge',
+        meaning: 'Men oldinroq ketaveraman',
+        context: "Davradan yoki ishdan birinchi bo'lib chiqayotganda tengdoshlarga aytiladi.",
+        polite: '먼저 가겠습니다 (Monjo kagessumnida)',
+        example: '야, 나 먼저 갈게! — Ey, men oldinroq ketdim!'
+      },
+      {
+        id: 'salom-5',
+        packId: 1,
+        category: 'Salom va Xayr',
+        korean: '잘 지냈어?',
+        pron: 'Chal chinesso?',
+        meaning: 'Yaxshi yuribsanmi? / Nima gap?',
+        context: "Ancha ko'rishmagan do'st bilan hol-ahvol so'rash.",
+        polite: '잘 지내셨어요? (Chal chineshossoyo?)',
+        example: '오랜만이야! 잘 지냈어? — Ko‘rishmaganimizga ancha bo‘ldi! Yaxshimisan?'
+      },
+      {
+        id: 'dost-1',
+        packId: 1,
+        category: "Do'stlar bilan",
+        korean: '밥 먹었어?',
+        pron: 'Pab mogosso?',
+        meaning: 'Ovqat yedingmi?',
+        context: "Koreyada «qalaysan?» o'rniga eng ko'p ishlatiladigan jonli salomlashuv.",
+        polite: '식사하셨어요? (Shiksa hashossoyo?)',
+        example: '형, 밥 먹었어? 같이 먹을래? — Aka, ovqat yedingizmi? Birga yeymizmi?'
+      },
+      {
+        id: 'dost-2',
+        packId: 1,
+        category: "Do'stlar bilan",
+        korean: '뭐 해?',
+        pron: 'Mvo he?',
+        meaning: 'Nima qilyapsan?',
+        context: "Telefon yoki xabarda suhbatni boshlash uchun eng qulay gap.",
+        polite: '뭐 하세요? (Mvo haseyo?)',
+        example: '지금 뭐 해? 심심해. — Hozir nima qilyapsan? Zerikyapman.'
+      },
+      {
+        id: 'dost-3',
+        packId: 1,
+        category: "Do'stlar bilan",
+        korean: '잠깐만!',
+        pron: 'Chamkanman!',
+        meaning: 'Bir daqiqa! / Shoshma!',
+        context: "Kimnidir to'xtatib turish yoki biroz kutishni so'rashda.",
+        polite: '잠시만요 (Chamshimanyo)',
+        example: '잠깐만, 나도 같이 가! — Shoshma, men ham birga boraman!'
+      },
+      {
+        id: 'ish-5',
+        packId: 1,
+        category: 'Ishda / Jargoni',
+        korean: '미안해',
+        pron: 'Mianhe',
+        meaning: 'Kechir / Uzr',
+        context: "Do'stlar va tengdoshlardan uzr so'rashda (*미안* deb ham qisqa aytiladi).",
+        polite: '죄송합니다 (Chvesonghamnida)',
+        example: '늦어서 미안해! — Kechikkanim uchun kechir!'
+      },
+      {
+        id: 'ish-6',
+        packId: 1,
+        category: 'Ishda / Jargoni',
+        korean: '고마워',
+        pron: 'Komavo',
+        meaning: 'Rahmat',
+        context: "Yaqin do'stlarga samimiy minnatdorchilik bildirish.",
+        polite: '감사합니다 (Kamsahamnida)',
+        example: '도와줘서 고마워! — Yordam berganing uchun rahmat!'
+      },
+
+      // Pack 2 — 15 ta kundalik & ish so'zlari
+      {
+        id: 'dost-4',
+        packId: 2,
+        category: "Do'stlar bilan",
+        korean: '가자!',
+        pron: 'Kaja!',
+        meaning: 'Ketdik! / Qani yur!',
+        context: "Biror joyga birga yo'l olayotganda juda ko'p ishlatiladi.",
+        polite: '갑시다 / 가요 (Kapshida / Kayo)',
+        example: '시간 없어, 빨리 가자! — Vaqt yo‘q, tezroq ketdik!'
+      },
+      {
+        id: 'dost-5',
+        packId: 2,
+        category: "Do'stlar bilan",
+        korean: '배고파',
+        pron: 'Pegopa',
+        meaning: 'Qornim ochdi',
+        context: "Juda oddiy va jonli aytilishi. Ko'chada do'stlar bilan ovqatlanishga taklif qilganda.",
+        polite: '배고파요 (Pegopayo)',
+        example: '아, 진짜 배고파. 뭐 먹을까? — Eh, rostan qornim ochdi. Nima yesak?'
+      },
+      {
+        id: 'dost-6',
+        packId: 2,
+        category: "Do'stlar bilan",
+        korean: '알았어',
+        pron: 'Arasso',
+        meaning: "Tushundim / Bo'pti",
+        context: "Oddiy tasdiq. Biroz tez aytsang *araso* bo'lib eshitiladi.",
+        polite: '알겠습니다 (Algessumnida)',
+        example: '응, 알았어! 이따 봐. — Ha, bo‘pti! Keyinroq ko‘rishamiz.'
+      },
+      {
+        id: 'reak-1',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '대박!',
+        pron: 'Tebak!',
+        meaning: 'Dahshat! / Zo‘r-ku! / Voy!',
+        context: "Hayratlanish yoki qoyil qolishni bildiruvchi eng mashhur ko'cha so'zi.",
+        polite: '와, 정말 대단하네요 (Va, chongmal tedanhaneyo)',
+        example: '대박! 이거 진짜 맛있어! — Dahshat! Bu rostan mazali ekan!'
+      },
+      {
+        id: 'reak-2',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '진짜?',
+        pron: 'Chinja?',
+        meaning: 'Rostdanmi? / Jiddiymi?',
+        context: "Ishonmaganda yoki hayron bo'lganda so'raladi. Ohang ko'tarilsa savol, tushsa «rostdan» bo'ladi.",
+        polite: '정말요? / 진짜요? (Chongmalyo? / Chinjayo?)',
+        example: '진짜? 못 믿겠어! — Rostdanmi? Ishona olmayapman!'
+      },
+      {
+        id: 'reak-3',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '헐!',
+        pron: 'Hol!',
+        meaning: 'Voy! / Yo‘g‘e! / O‘hho‘!',
+        context: "Kutilmagan yoki biroz g'alati/shok xabar eshitganda yoshlar eng ko'p ishlatadi.",
+        polite: '어머, 세상에 (Omo, sesange)',
+        example: '헐, 진짜야? 어떡해! — Voy, rostdanmi? Endi nima qilamiz!'
+      },
+      {
+        id: 'reak-4',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '괜찮아',
+        pron: 'Kvenchana',
+        meaning: "Hechqisi yo'q / Hammasi joyida",
+        context: "Birov uzr so'raganda yoki charchaganda tinchlantirish uchun.",
+        polite: '괜찮아요 / 괜찮습니다 (Kvenchanayo)',
+        example: '야, 괜찮아? 아파 보여. — Ey, tuzukmisan? Og‘rib turganday ko‘rinyapsan.'
+      },
+      {
+        id: 'reak-5',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '아이고!',
+        pron: 'Aygo!',
+        meaning: 'Voy-bo‘! / Eh! / O‘h!',
+        context: "Charchaganda, qiyin vaziyatda yoki kimnidir achinib aytganda hamma yoshdagilar ishlatadi.",
+        polite: '아이고, 힘드시겠어요 (Aygo, himdishigessoyo)',
+        example: '아이고, 허리야! — Voy, belim-ey!'
+      },
+      {
+        id: 'reak-6',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '말도 안 돼!',
+        pron: 'Maldo an dve!',
+        meaning: "Bo'lishi mumkin emas! / Bema'nilik!",
+        context: "Aqlga sig'maydigan holat yoki narxni ko'rganda ishlatiladi.",
+        polite: '말도 안 돼요 (Maldo an dveyo)',
+        example: '이게 만 원이라고? 말도 안 돼! — Bu o‘n ming vonmi? Bo‘lishi mumkin emas!'
+      },
+      {
+        id: 'reak-7',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '뭐야?',
+        pron: 'Mvoya?',
+        meaning: 'Nima bu? / Nima gap?',
+        context: "Hayron bo'lganda yoki nima bo'layotganini so'raganda juda ko'p eshitiladi.",
+        polite: '뭐예요? (Mvoyeyo?)',
+        example: '어? 이거 뭐야? — O? Bu nima?'
+      },
+      {
+        id: 'reak-8',
+        packId: 2,
+        category: 'Reaksiyalar',
+        korean: '됐어!',
+        pron: 'Tvesso!',
+        meaning: "Bo'ldi, kerak emas! / Qoldir!",
+        context: "Taklifni rad etganda yoki «o'zim hal qilaman» deganda aytiladi.",
+        polite: '됐어요 (Tvessoyo)',
+        example: '아, 됐어! 내가 할게. — Eh, kerak emas! O‘zim qilaman.'
+      },
+      {
+        id: 'ish-1',
+        packId: 2,
+        category: 'Ishda / Jargoni',
+        korean: '수고했어!',
+        pron: 'Sugo hesso!',
+        meaning: 'Charchama! / Zo‘r ishlading!',
+        context: "Tengdosh hamkasbingga ish tugagach aytiladi. Kattalarga *수고하셨습니다* deyish kerak.",
+        polite: '수고하셨습니다 (Sugo hashossumnida)',
+        example: '오늘도 수고했어! — Bugun ham charchamading!'
+      },
+      {
+        id: 'ish-2',
+        packId: 2,
+        category: 'Ishda / Jargoni',
+        korean: '파이팅!',
+        pron: 'Paiting! / Faiting!',
+        meaning: "Bo'sh kelma! / Olg'a!",
+        context: "Qiyin ish yoki imtihon oldidan bir-birini ruhlantirish uchun.",
+        polite: '파이팅하세요 (Paiting haseyo)',
+        example: '오늘도 파이팅! — Bugun ham bo‘sh kelma!'
+      },
+      {
+        id: 'ish-3',
+        packId: 2,
+        category: 'Ishda / Jargoni',
+        korean: '콜!',
+        pron: 'Kol!',
+        meaning: 'Kelishdik! / Gap yo‘q! (OK)',
+        context: "Inglizcha «call» so'zidan olingan ko'cha jargoni. Biror taklifga darrov rozi bo'lganda.",
+        polite: '좋습니다 / 좋아요 (Chossumnida / Choayo)',
+        example: '이따가 치맥 어때? 콜! — Keyinroq tovuq va pivo qanday? Kelishdik!'
+      },
+      {
+        id: 'ish-4',
+        packId: 2,
+        category: 'Ishda / Jargoni',
+        korean: '빨리빨리!',
+        pron: 'Ppalli-ppalli!',
+        meaning: 'Tezroq-tezroq!',
+        context: "Koreyadagi eng mashhur shoshilish iborasi. Ishda ham ko'p eshitiladi.",
+        polite: '조금만 빨리 해 주세요 (Chogimman ppalli he chuseyo)',
+        example: '시간 없어, 빨리빨리! — Vaqt yo‘q, tezroq!'
+      }
+    ];
+
+    const STORAGE_LEARNED = 'koreys_kocha_tili_learned_v1';
+    const STORAGE_CUSTOM_PACKS = 'koreys_kocha_tili_custom_packs_v1';
+    const STORAGE_CUSTOM_PHRASES = 'koreys_kocha_tili_custom_phrases_v1';
+
+    let learnedSet = new Set();
+    let customPacks = [];
+    let customPhrases = [];
+
+    let activePack = 'all'; // 'all' or numeric packId
+    let activeCategory = 'Hammasi';
+    let searchQuery = '';
+    let showPolite = true;
+
+    // Quiz state
+    let quizCurrent = null;
+    let quizScore = 0;
+    let quizTotal = 0;
+    let quizAnswered = false;
+    let currentModalWord = '';
+
+    // Load saved data safely
+    try {
+      const savedL = localStorage.getItem(STORAGE_LEARNED);
+      if (savedL) {
+        const arr = JSON.parse(savedL);
+        if (Array.isArray(arr)) learnedSet = new Set(arr);
+      }
+      const savedP = localStorage.getItem(STORAGE_CUSTOM_PACKS);
+      if (savedP) {
+        const arr = JSON.parse(savedP);
+        if (Array.isArray(arr)) customPacks = arr;
+      }
+      const savedPh = localStorage.getItem(STORAGE_CUSTOM_PHRASES);
+      if (savedPh) {
+        const arr = JSON.parse(savedPh);
+        if (Array.isArray(arr)) customPhrases = arr;
+      }
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+
+    function getAllPacks() {
+      return [...DEFAULT_PACKS, ...customPacks];
+    }
+
+    function getAllPhrases() {
+      return [...DEFAULT_PHRASES, ...customPhrases];
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_LEARNED, JSON.stringify(Array.from(learnedSet)));
+      } catch (e) {}
+    }
+
+    function saveCustomData() {
+      try {
+        localStorage.setItem(STORAGE_CUSTOM_PACKS, JSON.stringify(customPacks));
+        localStorage.setItem(STORAGE_CUSTOM_PHRASES, JSON.stringify(customPhrases));
+      } catch (e) {}
+    }
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    let cachedKoVoice = null;
+    function refreshKoreanVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        cachedKoVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ko')) || null;
+      } catch (e) {}
+    }
+    if ('speechSynthesis' in window) {
+      refreshKoreanVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = refreshKoreanVoice;
+      }
+    }
+
+    function speakKorean(text, rate = 1.0, triggerBtn = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Brauzeringda ovozli o'qish qo'llab-quvvatlanmaydi.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        utter.rate = rate;
+
+        if (!cachedKoVoice) refreshKoreanVoice();
+        if (cachedKoVoice) utter.voice = cachedKoVoice;
+
+        if (triggerBtn) {
+          triggerBtn.classList.add('ring-2', 'ring-rose-400');
+          utter.onend = () => triggerBtn.classList.remove('ring-2', 'ring-rose-400');
+          utter.onerror = () => triggerBtn.classList.remove('ring-2', 'ring-rose-400');
+        }
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("Ovozni ijro etishda xatolik yuz berdi.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openWordModal(word) {
+      const clean = word.trim();
+      const entry = WORD_GLOSSARY[clean];
+      currentModalWord = clean;
+
+      const grammarBox = document.getElementById('wordModalGrammar');
+      const breakdownEl = document.getElementById('wordModalBreakdown');
+      const ruleEl = document.getElementById('wordModalRule');
+
+      document.getElementById('wordModalKorean').textContent = clean;
+      if (entry) {
+        document.getElementById('wordModalPron').textContent = `Talaffuzi: ${entry.pron}`;
+        document.getElementById('wordModalMeaning').textContent = entry.meaning;
+        document.getElementById('wordModalNote').textContent = entry.note;
+        if (entry.grammar) {
+          breakdownEl.textContent = entry.grammar.breakdown;
+          ruleEl.textContent = `Grammatika: ${entry.grammar.rule}`;
+          grammarBox.classList.remove('hidden');
+        } else {
+          grammarBox.classList.add('hidden');
+        }
+      } else {
+        document.getElementById('wordModalPron').textContent = "Talaffuzini tinglash uchun pastdagi tugmani bos";
+        document.getElementById('wordModalMeaning').textContent = "Bu so'z lug'atga hali qo'shilmagan";
+        document.getElementById('wordModalNote').textContent = "Ovozli tugma orqali eshitishing yoki «+ So'z qo'shish» orqali o'zingga saqlab qo'yishing mumkin.";
+        grammarBox.classList.add('hidden');
+      }
+      document.getElementById('wordModal').classList.remove('hidden');
+    }
+
+    // Turns Korean words in an example sentence into clickable chips!
+    function renderExampleWithClickableWords(exampleStr) {
+      if (!exampleStr) return '';
+      const parts = exampleStr.split('—');
+      const koreanPart = parts[0] || '';
+      const uzbekPart = parts.slice(1).join('—').trim();
+
+      // Replace Korean word sequences with clickable buttons
+      const clickable = escapeHtml(koreanPart).replace(/([가-힣]+)/g, (match) => {
+        return `<button type="button" class="word-chip" data-word="${match}">${match}</button>`;
+      });
+
+      return `
+        <div class="leading-relaxed">${clickable}</div>
+        ${uzbekPart ? `<div class="text-slate-600 mt-1 text-[11px] sm:text-xs">— ${escapeHtml(uzbekPart)}</div>` : ''}
+      `;
+    }
+
+    function updateProgressUI() {
+      const all = getAllPhrases();
+      const total = all.length;
+      const done = all.filter(p => learnedSet.has(p.id)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('learnedCount').textContent = done;
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('progressPercent').textContent = pct + '%';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function renderPackTabs() {
+      const container = document.getElementById('packTabs');
+      container.innerHTML = '';
+      const allPhrases = getAllPhrases();
+
+      const allBtn = document.createElement('button');
+      const isAll = activePack === 'all';
+      allBtn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${
+        isAll
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+      }`;
+      allBtn.textContent = `Hammasi (${allPhrases.length} ta)`;
+      allBtn.addEventListener('click', () => {
+        activePack = 'all';
+        renderPackTabs();
+        renderPhrases();
+      });
+      container.appendChild(allBtn);
+
+      getAllPacks().forEach(pack => {
+        const count = allPhrases.filter(p => p.packId === pack.id).length;
+        const active = activePack === pack.id;
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${
+          active
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }`;
+        btn.textContent = `${pack.title} (${count})`;
+        btn.addEventListener('click', () => {
+          activePack = pack.id;
+          renderPackTabs();
+          renderPhrases();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function getCategories() {
+      const set = new Set(getAllPhrases().map(p => p.category));
+      return ['Hammasi', ...Array.from(set)];
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = '';
+      const allPhrases = getAllPhrases();
+      getCategories().forEach(cat => {
+        const count = cat === 'Hammasi' ? allPhrases.length : allPhrases.filter(p => p.category === cat).length;
+        const active = cat === activeCategory;
+        const btn = document.createElement('button');
+        btn.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${
+          active
+            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }`;
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategoryTabs();
+          renderPhrases();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPhrases() {
+      const grid = document.getElementById('phraseGrid');
+      const empty = document.getElementById('emptyState');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = getAllPhrases().filter(p => {
+        const packOk = activePack === 'all' || p.packId === activePack;
+        if (!packOk) return false;
+        const catOk = activeCategory === 'Hammasi' || p.category === activeCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        return (
+          p.korean.toLowerCase().includes(q) ||
+          p.pron.toLowerCase().includes(q) ||
+          p.meaning.toLowerCase().includes(q) ||
+          (p.context || '').toLowerCase().includes(q) ||
+          (p.example || '').toLowerCase().includes(q) ||
+          (p.polite || '').toLowerCase().includes(q)
+        );
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const packsMap = new Map(getAllPacks().map(pk => [pk.id, pk.title]));
+
+      filtered.forEach(p => {
+        const isLearned = learnedSet.has(p.id);
+        const card = document.createElement('article');
+        card.className = `phrase-card bg-white rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-3 ${
+          isLearned ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                  ${escapeHtml(p.packId)}-to'plam
+                </span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  ${escapeHtml(p.category)}
+                </span>
+              </div>
+              <button
+                data-toggle-learned="${escapeHtml(p.id)}"
+                class="text-xs font-semibold px-2.5 py-1 rounded-lg transition border shrink-0 ${
+                  isLearned
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                }"
+              >
+                ${isLearned ? '✓ O‘rganildi' : 'O‘rgandim'}
+              </button>
+            </div>
+
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+              ${escapeHtml(p.korean)}
+            </div>
+            <div class="text-sm font-semibold text-rose-600 mt-0.5">
+              Talaffuzi: ${escapeHtml(p.pron)}
+            </div>
+            <div class="text-base font-bold text-slate-800 mt-2">
+              ${escapeHtml(p.meaning)}
+            </div>
+            ${p.context ? `<p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(p.context)}</p>` : ''}
+
+            ${p.example ? `
+              <div class="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                  Misol (so'z ustiga bosib tarjima ko'r):
+                </div>
+                ${renderExampleWithClickableWords(p.example)}
+              </div>
+            ` : ''}
+
+            ${showPolite && p.polite ? `
+              <div class="mt-2 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900">
+                <span class="font-semibold">Hurmatli shakli:</span> ${escapeHtml(p.polite)}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <button
+              data-speak="${escapeHtml(p.korean)}"
+              data-rate="1"
+              class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition"
+            >
+              <span>🔊</span> Eshitish
+            </button>
+            <button
+              data-speak="${escapeHtml(p.korean)}"
+              data-rate="0.65"
+              class="min-h-[44px] inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition"
+              title="Sekin talaffuzda eshitish"
+            >
+              <span>🐢</span> Sekin
+            </button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-speak');
+          const rate = parseFloat(btn.getAttribute('data-rate') || '1');
+          speakKorean(text, rate, btn);
+        });
+      });
+
+      grid.querySelectorAll('[data-word]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const word = chip.getAttribute('data-word');
+          openWordModal(word);
+        });
+      });
+
+      grid.querySelectorAll('[data-toggle-learned]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-learned');
+          if (learnedSet.has(id)) {
+            learnedSet.delete(id);
+          } else {
+            learnedSet.add(id);
+          }
+          saveProgress();
+          updateProgressUI();
+          renderPhrases();
+        });
+      });
+    }
+
+    // Add Word Modal logic
+    function populatePackSelect(selectNew = false) {
+      const sel = document.getElementById('inputPack');
+      const packs = getAllPacks();
+      const nextNum = packs.length + 1;
+      sel.innerHTML = '';
+      packs.forEach(pk => {
+        const opt = document.createElement('option');
+        opt.value = String(pk.id);
+        opt.textContent = pk.title;
+        sel.appendChild(opt);
+      });
+      const newOpt = document.createElement('option');
+      newOpt.value = '__new__';
+      newOpt.textContent = `+ Yangi ${nextNum}. to'plam yaratish`;
+      sel.appendChild(newOpt);
+
+      if (selectNew) {
+        sel.value = '__new__';
+        document.getElementById('newPackTitleWrap').classList.remove('hidden');
+      } else {
+        sel.value = activePack === 'all' ? String(packs[packs.length - 1].id) : String(activePack);
+        document.getElementById('newPackTitleWrap').classList.add('hidden');
+      }
+    }
+
+    function openAddModal(selectNew = false) {
+      populatePackSelect(selectNew);
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+      document.getElementById('addPhraseForm').reset();
+      document.getElementById('newPackTitleWrap').classList.add('hidden');
+    }
+
+    document.getElementById('inputPack').addEventListener('change', (e) => {
+      const wrap = document.getElementById('newPackTitleWrap');
+      if (e.target.value === '__new__') {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => openAddModal(false));
+    document.getElementById('newPackQuickBtn').addEventListener('click', () => openAddModal(true));
+    document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+    document.getElementById('cancelAddBtn').addEventListener('click', closeAddModal);
+
+    document.getElementById('addPhraseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const packVal = document.getElementById('inputPack').value;
+      const newPackTitleRaw = document.getElementById('inputNewPackTitle').value.trim();
+      const korean = document.getElementById('inputKorean').value.trim();
+      const pron = document.getElementById('inputPron').value.trim();
+      const meaning = document.getElementById('inputMeaning').value.trim();
+      const category = document.getElementById('inputCategory').value.trim() || "Mening so'zlarim";
+      const example = document.getElementById('inputExample').value.trim();
+      const polite = document.getElementById('inputPolite').value.trim();
+
+      if (!korean || !pron || !meaning) return;
+
+      let targetPackId;
+      if (packVal === '__new__') {
+        const nextId = getAllPacks().reduce((m, pk) => Math.max(m, pk.id), 0) + 1;
+        const title = newPackTitleRaw ? `${nextId}. ${newPackTitleRaw}` : `${nextId}. Yangi to'plam`;
+        customPacks.push({ id: nextId, title });
+        targetPackId = nextId;
+      } else {
+        targetPackId = parseInt(packVal, 10);
+      }
+
+      const newPhrase = {
+        id: 'custom-' + Date.now(),
+        packId: targetPackId,
+        category,
+        korean,
+        pron,
+        meaning,
+        context: "O'zing qo'shib saqlagan so'z.",
+        polite,
+        example
+      };
+
+      customPhrases.push(newPhrase);
+      saveCustomData();
+      activePack = targetPackId;
+      closeAddModal();
+      updateProgressUI();
+      renderPackTabs();
+      renderCategoryTabs();
+      renderPhrases();
+      showToast(`"${korean}" ${targetPackId}-to'plamga saqlandi!`);
+    });
+
+    // Word modal events
+    document.getElementById('closeWordModalBtn').addEventListener('click', () => {
+      document.getElementById('wordModal').classList.add('hidden');
+    });
+    document.getElementById('wordModal').addEventListener('click', (e) => {
+      if (e.target.id === 'wordModal') {
+        document.getElementById('wordModal').classList.add('hidden');
+      }
+    });
+    document.getElementById('wordModalListenBtn').addEventListener('click', (e) => {
+      if (currentModalWord) speakKorean(currentModalWord, 1.0, e.currentTarget);
+    });
+    document.getElementById('wordModalListenSlowBtn').addEventListener('click', (e) => {
+      if (currentModalWord) speakKorean(currentModalWord, 0.65, e.currentTarget);
+    });
+
+    // Quiz Logic
+    function loadNextQuiz() {
+      const all = getAllPhrases();
+      quizAnswered = false;
+      const nextBtn = document.getElementById('quizNextBtn');
+      const feedback = document.getElementById('quizFeedback');
+      nextBtn.disabled = true;
+      feedback.classList.add('hidden');
+
+      const randomIdx = Math.floor(Math.random() * all.length);
+      quizCurrent = all[randomIdx];
+
+      const distractors = all.filter(p => p.id !== quizCurrent.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+
+      const options = [quizCurrent, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizKorean').textContent = quizCurrent.korean;
+      document.getElementById('quizPronunciation').textContent = `Talaffuzi: ${quizCurrent.pron}`;
+
+      const optBox = document.getElementById('quizOptions');
+      optBox.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-medium text-slate-800 transition';
+        btn.textContent = opt.meaning;
+        btn.addEventListener('click', () => handleQuizAnswer(opt, btn, optBox));
+        optBox.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selected, btn, optBox) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizTotal += 1;
+
+      const feedback = document.getElementById('quizFeedback');
+      const isCorrect = selected.id === quizCurrent.id;
+
+      optBox.querySelectorAll('button').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === quizCurrent.meaning) {
+          b.className = 'w-full text-left px-4 py-3 rounded-xl border border-emerald-500 bg-emerald-50 text-sm font-semibold text-emerald-900';
+        }
+      });
+
+      if (isCorrect) {
+        quizScore += 1;
+        feedback.className = 'rounded-xl p-3 text-sm font-medium mb-4 bg-emerald-50 text-emerald-800 border border-emerald-200';
+        feedback.textContent = `To'g'ri! ${quizCurrent.korean} (${quizCurrent.pron}) — "${quizCurrent.meaning}".`;
+      } else {
+        btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-rose-400 bg-rose-50 text-sm font-semibold text-rose-900';
+        feedback.className = 'rounded-xl p-3 text-sm font-medium mb-4 bg-rose-50 text-rose-800 border border-rose-200';
+        feedback.textContent = `Xato! To'g'ri javob: "${quizCurrent.meaning}".`;
+      }
+
+      feedback.classList.remove('hidden');
+      document.getElementById('quizScore').textContent = quizScore;
+      document.getElementById('quizTotal').textContent = quizTotal;
+      document.getElementById('quizNextBtn').disabled = false;
+    }
+
+    // Event bindings
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPhrases();
+    });
+
+    document.getElementById('showPoliteToggle').addEventListener('change', (e) => {
+      showPolite = e.target.checked;
+      renderPhrases();
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      learnedSet.clear();
+      saveProgress();
+      updateProgressUI();
+      renderPhrases();
+      showToast("O'rganilgan belgilar tozalandi — saqlangan to'plamlar joyida!");
+    });
+
+    // Pronouns data
+    const PRONOUNS = [
+      {
+        uz: 'Men',
+        casual: '나 (Na)',
+        shortCasual: '난 (Nan)',
+        polite: '저 (Cho)',
+        shortPolite: '전 (Chon)',
+        speak: '나. 저',
+        note: "Do'stlar bilan «나», ishda va kattalar bilan «저» ishlatiladi. Tez gapirganda «난» / «전» bo'lib ketadi.",
+        example: '난 괜찮아 (Nan kvenchana) — Men yaxshiman.'
+      },
+      {
+        uz: 'Sen / Siz',
+        casual: '너 (No)',
+        shortCasual: '넌 (Non)',
+        polite: '형 / 누나 / 사장님',
+        shortPolite: 'Ism + 씨 (ssi)',
+        speak: '너',
+        note: "DIQQAT: «너» ni faqat tengdosh do'st yoki kichiklarga ayt! Kattalarga aslo «너» dema, o'rniga aka/opa/boshliq de.",
+        example: '너 뭐 해? (No mvo he?) — Sen nima qilyapsan?'
+      },
+      {
+        uz: 'U (o‘g‘il/qiz)',
+        casual: '걔 (Kye)',
+        shortCasual: '그 친구 (Ki chingu)',
+        polite: '그 사람 (Ki saram)',
+        shortPolite: '그분 (Kibun)',
+        speak: '걔. 그 사람',
+        note: "Ko'cha tilida «걔» — «u bola/o'sha odam». Hurmatli qilib «그분» deyiladi.",
+        example: '걔 지금 와 (Kye chigim va) — U hozir kelyapti.'
+      },
+      {
+        uz: 'Biz',
+        casual: '우리 (Uri)',
+        shortCasual: '우리끼리 (Urikiri)',
+        polite: '저희 (Chohi)',
+        shortPolite: '저희는 (Chohinin)',
+        speak: '우리. 저희',
+        note: "Koreyslar «mening uyim» o'rniga ham ko'pincha «우리 집» (bizning uy) deb gapirishadi.",
+        example: '우리 같이 가자! (Uri kachi kaja!) — Birga ketdik!'
+      },
+      {
+        uz: 'Sizlar / Ular',
+        casual: '너희 / 걔네',
+        shortCasual: '너희 (Nohi) — sizlar',
+        polite: '그 사람들',
+        shortPolite: '여러분 (Yorobun)',
+        speak: '너희. 걔네',
+        note: "Ko'chada «걔네» (ular) juda ko'p eshitiladi. «여러분» — hammaga murojaat (hurmatli).",
+        example: '걔네 밥 먹고 있어 — Ular ovqat yeyapti.'
+      },
+      {
+        uz: 'Bu / O‘sha / Anavi',
+        casual: '이거 / 그거 / 저거',
+        shortCasual: '이거 (bu) • 그거 (o‘sha)',
+        polite: '이것 / 그것 / 저것',
+        shortPolite: '저거 (anavi uzoqdagi)',
+        speak: '이거. 그거. 저거',
+        note: "Do'konda yoki ishda narsani ko'rsatganda eng ko'p kerak bo'ladigan 3 ta olmosh.",
+        example: '이거 얼마예요? — Bu qancha turadi?'
+      }
+    ];
+
+    function renderPronouns() {
+      const grid = document.getElementById('pronounsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      PRONOUNS.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-2.5';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(item.uz)}</span>
+              <button type="button" data-speak-text="${escapeHtml(item.speak)}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold">🔊 Eshit</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-xl bg-rose-50/70 border border-rose-100 p-2.5">
+                <div class="text-[10px] font-bold uppercase text-rose-600 mb-0.5">Ko'cha tili</div>
+                <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(item.casual)}</div>
+                <div class="text-slate-600 mt-0.5">${escapeHtml(item.shortCasual)}</div>
+              </div>
+              <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-2.5">
+                <div class="text-[10px] font-bold uppercase text-indigo-600 mb-0.5">Hurmatli</div>
+                <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(item.polite)}</div>
+                <div class="text-slate-600 mt-0.5">${escapeHtml(item.shortPolite)}</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${escapeHtml(item.note)}</p>
+            <div class="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-100 text-xs font-medium text-slate-800">
+              ${escapeHtml(item.example)}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Mini Sentence Builder (Olmosh + Harakat)
+    const BUILDER_SUBJECTS = [
+      { id: 'me', label: 'Men', koCasual: '나', pronCasual: 'Na', koPolite: '저', pronPolite: 'Cho', uz: 'Men' },
+      { id: 'you', label: 'Sen / Aka', koCasual: '너', pronCasual: 'No', koPolite: '형', pronPolite: 'Hyong', uz: 'Sen', uzPolite: 'Aka' },
+      { id: 'we', label: 'Biz', koCasual: '우리', pronCasual: 'Uri', koPolite: '저희', pronPolite: 'Chohi', uz: 'Biz' },
+      { id: 'he', label: 'U bola', koCasual: '걔', pronCasual: 'Kye', koPolite: '그 사람', pronPolite: 'Ki saram', uz: 'U' }
+    ];
+
+    const BUILDER_VERBS = [
+      { id: 'work', label: 'Ishlayapman', koCasual: '일하고 있어', pronCasual: 'ilhago isso', koPolite: '일하고 있어요', pronPolite: 'ilhago issoyo', uz: 'ishlayapman / ishlayapti' },
+      { id: 'eat', label: 'Ovqat yeyapman', koCasual: '밥 먹고 있어', pronCasual: 'pab mokgo isso', koPolite: '밥 먹고 있어요', pronPolite: 'pab mokgo issoyo', uz: 'ovqat yeyapman / yeyapti' },
+      { id: 'home', label: 'Uyga ketyapman', koCasual: '집에 가고 있어', pronCasual: 'chibe kago isso', koPolite: '집에 가고 있어요', pronPolite: 'chibe kago issoyo', uz: 'uyga ketyapman / ketyapti' },
+      { id: 'rest', label: 'Dam olyapman', koCasual: '쉬고 있어', pronCasual: 'shvigo isso', koPolite: '쉬고 있어요', pronPolite: 'shvigo issoyo', uz: 'dam olyapman / olyapti' }
+    ];
+
+    let builderSubj = BUILDER_SUBJECTS[0];
+    let builderVerb = BUILDER_VERBS[0];
+    let builderStyle = 'casual'; // 'casual' or 'polite'
+
+    function getBuilderSentence() {
+      if (builderStyle === 'casual') {
+        return {
+          ko: `${builderSubj.koCasual} ${builderVerb.koCasual}`,
+          pron: `${builderSubj.pronCasual} ${builderVerb.pronCasual}`,
+          uz: `${builderSubj.uz}: ${builderVerb.uz}`
+        };
+      }
+      return {
+        ko: `${builderSubj.koPolite} ${builderVerb.koPolite}`,
+        pron: `${builderSubj.pronPolite} ${builderVerb.pronPolite}`,
+        uz: `${builderSubj.uzPolite || builderSubj.uz}: ${builderVerb.uz}`
+      };
+    }
+
+    function renderBuilder() {
+      const subjRow = document.getElementById('builderSubjectRow');
+      const verbRow = document.getElementById('builderVerbRow');
+      if (!subjRow || !verbRow) return;
+
+      subjRow.innerHTML = '';
+      BUILDER_SUBJECTS.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `builder-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition ${builderSubj.id === s.id ? 'active' : ''}`;
+        btn.textContent = `${s.label} (${builderStyle === 'casual' ? s.koCasual : s.koPolite})`;
+        btn.addEventListener('click', () => {
+          builderSubj = s;
+          renderBuilder();
+        });
+        subjRow.appendChild(btn);
+      });
+
+      verbRow.innerHTML = '';
+      BUILDER_VERBS.forEach(v => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `builder-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition ${builderVerb.id === v.id ? 'active' : ''}`;
+        btn.textContent = v.label;
+        btn.addEventListener('click', () => {
+          builderVerb = v;
+          renderBuilder();
+        });
+        verbRow.appendChild(btn);
+      });
+
+      const res = getBuilderSentence();
+      document.getElementById('builderResultKorean').textContent = res.ko;
+      document.getElementById('builderResultPron').textContent = `Talaffuzi: ${res.pron}`;
+      document.getElementById('builderResultMeaning').textContent = res.uz;
+
+      const cBtn = document.getElementById('builderCasualBtn');
+      const pBtn = document.getElementById('builderPoliteBtn');
+      if (builderStyle === 'casual') {
+        cBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-xs';
+        pBtn.className = 'px-2.5 py-1 rounded-md text-slate-600';
+      } else {
+        pBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-xs';
+        cBtn.className = 'px-2.5 py-1 rounded-md text-slate-600';
+      }
+    }
+
+    document.getElementById('builderCasualBtn').addEventListener('click', () => {
+      builderStyle = 'casual';
+      renderBuilder();
+    });
+    document.getElementById('builderPoliteBtn').addEventListener('click', () => {
+      builderStyle = 'polite';
+      renderBuilder();
+    });
+    document.getElementById('builderListenBtn').addEventListener('click', (e) => {
+      speakKorean(getBuilderSentence().ko, 1.0, e.currentTarget);
+    });
+    document.getElementById('builderListenSlowBtn').addEventListener('click', (e) => {
+      speakKorean(getBuilderSentence().ko, 0.65, e.currentTarget);
+    });
+
+    // Event delegation for any [data-speak-text] button inside Grammar or Pronouns
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-speak-text]');
+      if (!btn) return;
+      const text = btn.getAttribute('data-speak-text');
+      if (text) speakKorean(text, 0.95, btn);
+    });
+
+    // Unified 4-tab switcher (desktop header + mobile bottom nav)
+    const views = {
+      learn: document.getElementById('learnView'),
+      grammar: document.getElementById('grammarView'),
+      pronouns: document.getElementById('pronounsView'),
+      quiz: document.getElementById('quizView')
+    };
+
+    const desktopBtns = {
+      learn: document.getElementById('navLearnBtn'),
+      grammar: document.getElementById('navGrammarBtn'),
+      pronouns: document.getElementById('navPronounsBtn'),
+      quiz: document.getElementById('navQuizBtn')
+    };
+
+    function switchTab(target) {
+      Object.keys(views).forEach(k => {
+        if (k === target) views[k].classList.remove('hidden');
+        else views[k].classList.add('hidden');
+      });
+
+      Object.keys(desktopBtns).forEach(k => {
+        const b = desktopBtns[k];
+        if (!b) return;
+        b.className = k === target
+          ? 'tab-pill px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm'
+          : 'tab-pill px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900';
+      });
+
+      document.querySelectorAll('[data-tab-target]').forEach(mb => {
+        const active = mb.getAttribute('data-tab-target') === target;
+        mb.className = active
+          ? 'bottom-nav-btn flex flex-col items-center justify-center py-1.5 text-indigo-600 font-bold text-[11px]'
+          : 'bottom-nav-btn flex flex-col items-center justify-center py-1.5 text-slate-500 font-medium text-[11px]';
+      });
+
+      if (target === 'quiz' && !quizCurrent) loadNextQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    Object.keys(desktopBtns).forEach(k => {
+      desktopBtns[k].addEventListener('click', () => switchTab(k));
+    });
+    document.querySelectorAll('[data-tab-target]').forEach(mb => {
+      mb.addEventListener('click', () => switchTab(mb.getAttribute('data-tab-target')));
+    });
+
+    document.getElementById('quizListenBtn').addEventListener('click', (e) => {
+      if (quizCurrent) speakKorean(quizCurrent.korean, 0.9, e.currentTarget);
+    });
+
+    document.getElementById('quizNextBtn').addEventListener('click', loadNextQuiz);
+
+    function makeGrammarWordsClickable() {
+      const container = document.getElementById('grammarView');
+      if (!container) return;
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        if (parent.closest('button') || parent.classList.contains('g-word')) continue;
+        if (/[가-힣]+/.test(node.nodeValue)) textNodes.push(node);
+      }
+
+      textNodes.forEach(tn => {
+        const frag = document.createDocumentFragment();
+        const parts = tn.nodeValue.split(/([가-힣]+)/g);
+        parts.forEach(part => {
+          if (/^[가-힣]+$/.test(part)) {
+            const span = document.createElement('span');
+            span.className = 'g-word';
+            span.setAttribute('data-word', part);
+            span.setAttribute('role', 'button');
+            span.setAttribute('tabindex', '0');
+            span.textContent = part;
+            frag.appendChild(span);
+          } else if (part) {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        tn.parentNode.replaceChild(frag, tn);
+      });
+    }
+
+    // Event delegation for clicking any .g-word in Grammar (tap or Enter/Space)
+    document.addEventListener('click', (e) => {
+      const wordEl = e.target.closest('.g-word');
+      if (!wordEl) return;
+      e.stopPropagation();
+      openWordModal(wordEl.getAttribute('data-word'));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const wordEl = e.target.closest && e.target.closest('.g-word');
+      if (!wordEl) return;
+      e.preventDefault();
+      openWordModal(wordEl.getAttribute('data-word'));
+    });
+
+    // Init
+    updateProgressUI();
+    renderPackTabs();
+    renderCategoryTabs();
+    renderPhrases();
+    renderPronouns();
+    renderBuilder();
+    makeGrammarWordsClickable();
+  </script>
+</body>
+</html>
